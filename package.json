@@ -1,0 +1,12 @@
+{
+  "name": "tjwaal-mobile-app",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "build": "python3 build.py", "release": "python3 tools/release.py" },
+  "dependencies": {
+    "@fontsource-variable/alexandria": "5.3.1",
+    "@fontsource-variable/figtree": "5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "5.3.1",
+    "@phosphor-icons/core": "2.1.1"
+  }
+}

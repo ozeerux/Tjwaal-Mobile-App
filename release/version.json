@@ -1,0 +1,12 @@
+{
+  "build": 100,
+  "version": "1.0",
+  "app": 1,
+  "size": 4008118,
+  "sha256": "6a92ff2392b38702f00ceb0d10bcff8506183e7c916964efe73effee913fb939",
+  "source": "c39404eab8a3f3a73779672c44f85d7ead8bb1125b5e0e369c4d9cc145b21cca",
+  "notes": {
+    "en": "Design updates now arrive inside the app.",
+    "ar": "تصل تحديثات التصميم الآن داخل التطبيق."
+  }
+}

@@ -1,0 +1,14 @@
+/* design updates: the Android shell downloads a new design and swaps it in, so the APK is installed once */
+const UP={s:'idle',v:null,p:0},upOn=()=>!!(window.Native&&Native.check);
+const upBody=()=>{const v=UP.v||{},n=v.notes?L(v.notes.en||'',v.notes.ar||v.notes.en||''):'';return{
+ checking:`<div class="upc"><span class="spn"></span><p class="m">${L('Checking for a new design','جارٍ البحث عن تصميم جديد')}</p></div>`,
+ latest:`<div class="upc"><span class="upi">${I('check','bold')}</span><h3>${L('You have the latest design','لديك أحدث تصميم')}</h3><p class="m s">${L('Design','التصميم')} ${VER}</p></div>`,
+ new:`<h3>${L('Design','التصميم')} ${esc(String(v.version||''))}</h3>${n?`<p class="m" style="margin-top:6px">${esc(n)}</p>`:''}<p class="m s" style="margin-top:12px">${L('You have','لديك')} ${VER}. ${L('Download size','حجم التنزيل')} <bdi dir="ltr">${((v.size||0)/1048576).toFixed(1)} MB</bdi></p>`,
+ loading:`<div class="upc"><p class="m" id="upt">${L('Downloading','جارٍ التنزيل')} ${UP.p}%</p><div class="upb"><i id="upp" style="transform:scaleX(${UP.p/100})"></i></div></div>`,
+ apk:`<p class="m">${L('This design needs a newer version of the app. Install the latest APK once, then updates continue here.','يتطلب هذا التصميم إصدارًا أحدث من التطبيق. ثبّت أحدث ملف APK مرة واحدة ثم تستمر التحديثات هنا.')}</p>`,
+ error:`<p class="m">${L('Couldn’t reach the update. Check your connection and try again. Your current design still works.','تعذّر الوصول إلى التحديث. تحقق من اتصالك وحاول مرة أخرى. تصميمك الحالي يعمل كالمعتاد.')}</p>`}[UP.s]||''};
+const upSheet=()=>{UP.o=1;sheet(UP.s==='new'?L('New design available','يتوفر تصميم جديد'):L('App updates','تحديثات التطبيق'),`<div id="ups" aria-live="polite">${upBody()}</div>`,UP.s==='new'?`<button class="btn" data-a="upGo">${L('Update now','حدّث الآن')}</button>`:UP.s==='error'?`<button class="btn" data-a="upd">${L('Try again','حاول مرة أخرى')}</button>`:'')};
+const upBar=()=>{let b=$('#upbar');if(UP.s!=='new'||UP.hid){b&&b.remove();return}if(b)return;b=document.createElement('div');b.id='upbar';b.innerHTML=`<button class="g" data-a="upSee">${I('arrows-clockwise')}<b>${L('New design available','يتوفر تصميم جديد')}</b><u>${L('Update','تحديث')}</u></button><button class="ib" data-a="upHide" aria-label="${L('Not now','ليس الآن')}">${I('x')}</button>`;$('#app').append(b)};
+window.TjUp=(s,j)=>{const seen=$('#ups')&&shO;if(s==='loading'){UP.p=+j||0;if(UP.s==='loading'&&seen){$('#upp').style.transform=`scaleX(${UP.p/100})`;$('#upt').textContent=`${L('Downloading','جارٍ التنزيل')} ${UP.p}%`;return}}else if(j)try{UP.v=JSON.parse(j)}catch(e){s='error'}UP.s=s;if(seen)upSheet();upBar()};
+Object.assign(A,{upd(){UP.s='checking';upSheet();Native.check()},upSee(){upSheet()},upHide(){UP.hid=1;upBar()},upGo(){UP.p=0;UP.s='loading';upBar();upSheet();Native.install()}});
+if(upOn()){Native.ready();setTimeout(()=>{if(UP.s==='idle')Native.check()},2600)}

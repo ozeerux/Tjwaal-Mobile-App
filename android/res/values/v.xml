@@ -1,0 +1,1 @@
+<resources><color name="ind">#E0314F</color><style name="T" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/ind</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">#E0314F</item><item name="android:colorAccent">#E0314F</item></style></resources>

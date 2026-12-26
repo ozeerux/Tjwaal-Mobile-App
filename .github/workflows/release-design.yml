@@ -1,0 +1,29 @@
+name: Release design
+# When the design changes on main, rebuild it and refresh release/, which installed apps read.
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'icons3d/**', 'design.json', 'build.py', 'theme.py', 'package.json', 'package-lock.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release-design
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: python3 tools/release.py
+      - run: |
+          git add release
+          if git diff --cached --quiet; then echo "Nothing to release"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Release design build $(python3 -c "import json;print(json.load(open('release/version.json'))['build'])")"
+          git push

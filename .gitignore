@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+www/
+dist/
+android/o/
+tests/shots/
+# signing keys must never be committed
+*.jks
+*.keystore
