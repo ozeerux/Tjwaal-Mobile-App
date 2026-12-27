@@ -2,7 +2,7 @@ import sys,os;os.chdir(os.path.dirname(os.path.abspath(__file__)));sys.path[:0]=
 import re,os,shutil,json,base64,glob
 P='node_modules/'
 D=json.load(open('design.json'));V=D['version'];os.makedirs('www',exist_ok=True);os.makedirs('dist',exist_ok=True)
-app=''.join(open(f'src/app{i}.js').read() for i in (1,2,3));data=open('src/base.js').read()+open('src/data3.js').read()+open('src/hotels2.js').read()+f'\nconst VER={json.dumps(V)};\n';app+=open('src/rooms.js').read()+open('src/refresh.js').read()+open('src/update.js').read()+open('src/trips.js').read()+open('src/push.js').read()+open('src/boot.js').read()
+app=''.join(open(f'src/app{i}.js').read() for i in (1,2,3));data=open('src/base.js').read()+open('src/data3.js').read()+open('src/hotels2.js').read()+f'\nconst VER={json.dumps(V)};\n';app+=open('src/rooms.js').read()+open('src/refresh.js').read()+open('src/update.js').read()+open('src/theme.js').read()+open('src/trips.js').read()+open('src/push.js').read()+open('src/boot.js').read()
 W={'regular':set(),'duotone':{'credit-card','bed','crown-simple','couch'},'fill':{'moon','heart','star','airplane','check-circle','map-pin','seal-check','seal-percent','building-office','airplane-tilt','suitcase-rolling','compass','ticket','user'},'bold':{'arrow-right','minus','plus','check'}}
 names={os.path.basename(f)[:-4] for f in glob.glob(P+'@phosphor-icons/core/assets/regular/*.svg')}
 W['regular']={t for t in re.findall(r"'([a-z]+(?:-[a-z]+)*)'",app+data) if t in names}
@@ -33,6 +33,7 @@ if CORAL:
     fig=face(glob.glob(P+'@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2')[0],'U+0000-00FF,U+2000-206F,U+2212')
     pre=body[:k].replace(ff.split('@font-face')[1],fig.split('@font-face')[1]);post_=body[k2:]
     i_=pre.index('<div id="splash">');pre=pre[:i_]+pre[i_:].replace('#00AFAA','#ffffff');import theme;html=head+'<style>'+theme.t(pre,True)+logo+theme.t(post_,False)
+sys.path.insert(0,'tools');import themes;html=themes.make(html)
 shutil.copytree('src/img','www/img',dirs_exist_ok=True);open('www/index.html','w').write(html);open('dist/app.check.js','w').write('(()=>{'+js+'})()');print(len(html)//1024,'KB',len(W['regular']),'icons')
 P2=open('src/preview.html').read().replace('v0.2','v0.7').replace('<button id="k">White / black</button>','').replace("q('k').onclick=()=>f.contentWindow.A.ink();",'').replace('background:#0B0B0B;color:#fff;font:inherit','background:#2F3D8C;color:#fff;font:inherit')
 im=json.dumps({f[:-4]:'data:image/jpeg;base64,'+b64('src/img/'+f) for f in os.listdir('src/img')})

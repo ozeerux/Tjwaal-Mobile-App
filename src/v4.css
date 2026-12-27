@@ -255,3 +255,10 @@ body{font-size:14px}h1{font-size:23px;letter-spacing:-.6px}h2{font-size:17px;let
 .te5{text-align:center;padding:26px 30px 14px;display:flex;flex-direction:column;align-items:center}.te5 p{margin:3px 0 16px}.te5 .btn{width:auto;padding:0 24px}.te5 .ill{width:104px;height:104px}
 .tq5{display:grid;gap:14px;margin-top:10px!important;padding:16px 18px!important}.tq5 p{text-align:start}html:not([dir=rtl]) .tq5 p[dir=rtl]{text-align:left}
 .ts5{font-size:12px;padding:3px 9px;border-radius:11px;background:#E6F4E9;flex:none}.ts5.off{background:#EFEFEF;color:#5c5c5c}.ts5.past{background:#EFEFEF}.tt5 .ts5{background:#fff;font-size:13px;padding:6px 12px;border-radius:15px}.tr9 .tf5{margin:0;min-height:22px}.tr9 h3{margin:3px 0 1px}
+
+/* theme picker */
+.tm9{padding:16px!important}.tm9 h3{margin-bottom:12px}.tm9>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tm9 button{border-radius:18px;padding:8px 8px 10px;box-shadow:inset 0 0 0 1px var(--l);transition:box-shadow .3s;text-align:start}.tm9 button.on{box-shadow:inset 0 0 0 2px var(--ac)}.tm9 button:active{transform:scale(.98)}.tm9 .row{padding:9px 6px 0}.tm9 b{font-weight:600;font-size:14.5px}
+.tm9 em{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #cfcfcf;color:#0000;transition:.25s}.tm9 .on em{background:var(--ac);box-shadow:none;color:#fff}.tm9 em .i{width:12px;height:12px}
+.mk5{display:block;height:92px;border-radius:12px;background:linear-gradient(#DDECFB,#fff 62%);position:relative;overflow:hidden}.mk5 i{position:absolute;inset-inline-start:12px;height:7px;border-radius:4px;background:var(--d5);width:46%;top:14px}.mk5 i:nth-child(2){top:27px;width:30%;opacity:.35}.mk5 i:nth-child(3){top:42px;width:auto;inset-inline:12px;height:16px;border-radius:8px;background:var(--b)}.mk5 u{position:absolute;inset:auto 12px 10px;height:18px;border-radius:7px;background:var(--a)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.38s}
+.lg9{display:none}.lg9 svg{height:36px;width:auto;display:block}html[data-theme=tjwaal] .gr9 p{display:none}html[data-theme=tjwaal] .lg9{display:block}

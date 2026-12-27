@@ -2,7 +2,7 @@
 Phones that have the app read those two files from the main branch."""
 import glob,hashlib,json,os,subprocess,sys,zipfile
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-src=['build.py','theme.py','design.json','package.json','package-lock.json']+sorted(glob.glob('src/**/*',recursive=True))+sorted(glob.glob('icons3d/*.py'))+sorted(glob.glob('icons3d/frames/*'))
+src=['build.py','theme.py','tools/themes.py','design.json','package.json','package-lock.json']+sorted(glob.glob('src/**/*',recursive=True))+sorted(glob.glob('icons3d/*.py'))+sorted(glob.glob('icons3d/frames/*'))
 h=hashlib.sha256()
 for f in src:
     if os.path.isfile(f) and 'blender' not in f: h.update(f.encode()+b'\0'+open(f,'rb').read())

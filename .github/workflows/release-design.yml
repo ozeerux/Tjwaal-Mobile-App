@@ -3,7 +3,7 @@ name: Release design
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'icons3d/**', 'design.json', 'build.py', 'theme.py', 'package.json', 'package-lock.json']
+    paths: ['src/**', 'icons3d/**', 'design.json', 'build.py', 'theme.py', 'tools/themes.py', 'package.json', 'package-lock.json']
   workflow_dispatch:
 permissions:
   contents: write

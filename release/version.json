@@ -1,12 +1,12 @@
 {
-  "build": 119,
-  "version": "2.0",
+  "build": 120,
+  "version": "2.1",
   "app": 1,
-  "size": 5268408,
-  "sha256": "28cfc27c65365c4ecc7843d429a15f37153fa15da12ba0f12b40b4e3a81993e6",
-  "source": "6cae826b4573465951272303f947a7057521362fb73b945143b47516baa98ed2",
+  "size": 5269174,
+  "sha256": "31ffe84e10ffc9082a45f52a63635eb2cf9e852d061902c3894a6c844b113933",
+  "source": "01454344dec12fd25d976f72f36362eac6ad6e8d12c13ecc51584074e86f4c72",
   "notes": {
-    "en": "New My bookings: your next trip up front with directions, code and help, and everything else sorted by time.",
-    "ar": "حجوزاتي بتصميم جديد: رحلتك القادمة أولًا مع الاتجاهات والرمز والمساعدة، والباقي مرتب حسب الوقت."
+    "en": "Choose your theme in Profile: Coral, or Tjwaal in the original brand colours.",
+    "ar": "اختر المظهر من حسابي: مرجاني، أو تجوال بألوان العلامة الأصلية."
   }
 }
