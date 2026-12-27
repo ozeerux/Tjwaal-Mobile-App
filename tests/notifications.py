@@ -9,7 +9,7 @@ with sync_playwright() as p:
     ok=lambda n,v:print(l,'ok ' if v else 'FAIL',n);V='#scr>.scr:last-child ';T=lambda q,ms=700:(pg.locator(V+q).first.tap(),pg.wait_for_timeout(ms));S=lambda n:pg.screenshot(path=f'tests/shots/{l}-nt-{n}.png');nm='عزير أحمد' if l=='ar' else 'Ozeer Ahmed'
     pg.goto('file://'+os.path.abspath('www/index.html')+'#nosplash');pg.evaluate("setInsets(34);A.guestIn()");pg.wait_for_timeout(2200)
     ok('greeting',pg.locator(V+'.gr9 b').inner_text() in('Marhaban','مرحبًا'));ok('4 unread',pg.locator('.bl9 i').inner_text()=='4');S('home')
-    a=pg.locator('.gr9').bounding_box();c=pg.locator('.hl9').bounding_box();f=pg.locator('.fd9').bounding_box();ok('order: greeting, headline, search',a['y']<c['y']<f['y'])
+    a=pg.locator('.gr9').bounding_box();c=pg.locator('.hl9').bounding_box();f=pg.locator('.t3').bounding_box();ok('order: greeting, headline, tabs',a['y']<c['y']<f['y'])
     T('.bl9',900);S('list');ok('list',pg.locator(V+'.nt9').count()==4);T('.nt9[data-v=n1]',1000);ok('opens hotel',pg.locator(V+'.rc9s').count()==1);pg.evaluate('goBack()');pg.wait_for_timeout(700);ok('marked read',pg.locator(V+'.nt9.un').count()==3);T('.nt9[data-v=n3]',1000);ok('opens cruises',pg.evaluate("S.mode")=='cruise' and pg.locator(V+'.t3').count()==1);ok('count drops',pg.locator('.bl9 i').inner_text()=='2')
     T('.bl9',900);T('[data-a=nall]');ok('all read',pg.locator(V+'.nt9.un').count()==0);pg.evaluate('goBack()');pg.wait_for_timeout(700);ok('badge gone',pg.locator(V+'.bl9 i').count()==0)
     pg.evaluate("TjUp('new',JSON.stringify({build:999,version:'9',notes:{}}))");T('.bl9',900);ok('design update listed',pg.locator(V+'.nt9').count()==5)

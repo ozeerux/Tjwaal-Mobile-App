@@ -1,12 +1,12 @@
 {
-  "build": 110,
-  "version": "1.6",
+  "build": 112,
+  "version": "1.7",
   "app": 1,
-  "size": 4571186,
-  "sha256": "e3f13f70c03b53747dc86fd8cb1fe7fb0e4055d10ec23bd7894fd3890edd59dd",
-  "source": "e122629d3560ab4d20caf7bd1cf7d706a5db9c232c9b3054924514a1dca08378",
+  "size": 5263915,
+  "sha256": "3e75a3901cfc9b3eaf33129f96b92f08a640792e7f905485f732e9d274496a1e",
+  "source": "d599267656fa9b1e43cd112f3f32d9ceeecf032d3b0254b3e3f91e1cbb75ff94",
   "notes": {
-    "en": "Rooms by view, old prices crossed out, a profile avatar, and offers after you sign in.",
-    "ar": "غرف حسب الإطلالة، والسعر السابق مشطوب، وصورة للحساب، وعروض بعد تسجيل الدخول."
+    "en": "Best hotel deals, featured hotels by city and top destinations on home. Smaller avatar and a simpler search form.",
+    "ar": "أفضل عروض الفنادق وفنادق مميزة حسب المدينة وأبرز الوجهات في الرئيسية، مع صورة حساب أصغر ونموذج بحث أبسط."
   }
 }
