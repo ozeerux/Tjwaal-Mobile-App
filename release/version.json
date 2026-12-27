@@ -1,12 +1,12 @@
 {
-  "build": 101,
-  "version": "1.1",
+  "build": 102,
+  "version": "1.2",
   "app": 1,
-  "size": 3900036,
-  "sha256": "4b08ed4c069336675cc06b26d4cb64684b3ab4b247b10fe09c8100dc8cdb744b",
-  "source": "1d5ab75b5c7023e6f572caa048eabf4b84ac66e3010b378a681584eb4f18a022",
+  "size": 3901055,
+  "sha256": "a913904612d1464e85afda2e410c0c897d65add6297bdf055cde58aeb5bb0e61",
+  "source": "c919cc527333bfd1b5e3c7613abea14a7b1697287bcc25176acc00478f35220b",
   "notes": {
-    "en": "Pull down to refresh and watch the plane take off. Cleaner 3D icons without shadows.",
-    "ar": "اسحب للأسفل للتحديث وشاهد الطائرة تقلع. أيقونات ثلاثية الأبعاد أنقى بلا ظلال."
+    "en": "New hotel cards: glass heart with a burst when you save, rating beside the name, and one total including VAT.",
+    "ar": "بطاقات فنادق جديدة: قلب زجاجي بحركة عند الحفظ، والتقييم بجانب الاسم، وإجمالي واحد شامل الضريبة."
   }
 }

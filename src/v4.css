@@ -134,3 +134,13 @@ body{font-size:14px}h1{font-size:23px;letter-spacing:-.6px}h2{font-size:17px;let
 /* pull to refresh */
 .ptr{position:absolute;left:0;width:100%;z-index:1;pointer-events:none}.ptrb{z-index:2;will-change:transform}
 .pt .ht0{background:none}.scr>.ht0{position:relative}
+
+/* hotel card: rating beside the name, stay total like the client's own app */
+.tt9{gap:12px;align-items:center}.tt9 h3{flex:1;min-width:0}.tt9 .rt9{font-size:14.5px}.hc9 .ad9{margin-top:2px;padding:0;font-size:13.5px}
+.pr9{margin-top:8px;text-align:end}.pr9 .np9{justify-content:flex-end;gap:8px}.pr9 .old{font-size:14px;color:#66737B}.pr9 .pz{font-size:19px;font-weight:700;color:#1B8636}.pr9 .pz .mo,.pr9 .pz *{color:inherit}.pr9 p{font-size:13px;color:#444;margin-top:1px}
+
+/* frosted glass on photos */
+.ht,.hc9 .ht,.gt .ht,.scr:not(.solid) .gt .ib,.fc9.tag{background:linear-gradient(135deg,#ffffff94,#ffffff5c);-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 0 0 0 1px #ffffff80,0 4px 14px -6px #0000004d;color:#1d1d1f}.fc9.tag{border-radius:14px;padding:6px 11px;font-weight:600}.hc9 .ht{width:40px;height:40px}.solid .gt .ht{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.ht.on,.gt .ht.on{color:#E0314F}
+.ht.bp .i{animation:bp9 .55s var(--e)}@keyframes bp9{0%{transform:scale(.4)}45%{transform:scale(1.32)}70%{transform:scale(.92)}}
+.hb{position:absolute;inset:0;pointer-events:none}.hb u{position:absolute;inset:0;border-radius:50%;border:2px solid #E0314F;animation:hbr .55s ease-out both}@keyframes hbr{0%{transform:scale(.5);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.hb s{position:absolute;left:50%;top:50%;width:var(--z);height:var(--z);margin:calc(var(--z)/-2);color:#E0314F;opacity:0;animation:hbs .85s cubic-bezier(.16,.8,.3,1) var(--t) both}.hb s .i{width:100%;height:100%;animation:none;display:block;filter:drop-shadow(0 0 1px #fff)}@keyframes hbs{0%{transform:scale(.2);opacity:0}22%{opacity:1}65%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:0}}
