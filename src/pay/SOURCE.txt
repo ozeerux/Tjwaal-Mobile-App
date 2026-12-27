@@ -1,0 +1,1 @@
+mada, Apple Pay, Visa and Mastercard marks: from the HyperPay SDK resources (npm react-native-hyperpay-sdk 1.0.8, MIT). The marks belong to their owners.

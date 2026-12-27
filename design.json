@@ -1,7 +1,7 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "notes": {
-    "en": "The search field now sits above the tabs on the home screen.",
-    "ar": "حقل البحث الآن أعلى علامات التبويب في الشاشة الرئيسية."
+    "en": "New home headline, room options with 3D rooms, payment logos, 8 or more hotels in every city, and a loader when you filter.",
+    "ar": "عنوان جديد للرئيسية، وخيارات غرف بعرض ثلاثي الأبعاد، وشعارات الدفع، و8 فنادق أو أكثر في كل مدينة، ومؤشر تحميل عند التصفية."
   }
 }
