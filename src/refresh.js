@@ -9,13 +9,14 @@ function open(s){const b=$('.body',s.el),cv=document.createElement('canvas');cv.
  P={s,b,cv,c,w,h,o:full?top:0,bg,pull:0,m:'drag',fx:w/2,tr:[],cl:[[.16,.3,.62],[.55,.62,1],[.9,.24,.8],[1.25,.7,.55]].map(q=>({x:q[0]*w,y:q[1],k:q[2]})),x:-60,y:0,r:0,f:4,v:0,buz:0,t:performance.now(),at:0,wob:0};requestAnimationFrame(loop)}
 function cloud(c,x,y,k){c.fillStyle='#fff';c.globalAlpha=.55+.35*k;c.beginPath();for(const [a,b,r] of [[-19,3,8],[-7,-3,11],[7,-1,12],[19,4,7]]){c.moveTo(x+a*k+r*k,y+b*k);c.arc(x+a*k,y+b*k,r*k,0,7)}c.rect(x-19*k,y+3*k,38*k,8*k);c.fill();c.globalAlpha=1}
 function draw(dt){const {c,w,h,o,pull,s}=P,H=o+pull;P.b.style.transform=pull>.2?`translate3d(0,${pull}px,0)`:'';c.clearRect(0,0,w,h);if(pull<.5)return;
- c.save();c.beginPath();c.rect(0,0,w,H);c.clip();const G=c.createLinearGradient(0,0,0,H);G.addColorStop(0,'#FFD3DB');G.addColorStop(1,'#FFEFF1');c.globalAlpha=clamp(pull/40,0,1);c.fillStyle=G;c.fillRect(0,0,w,H);c.globalAlpha=1;
+ c.save();c.beginPath();c.rect(0,0,w,H);c.clip();const G=c.createLinearGradient(0,0,0,H);if(s.n==='home'){G.addColorStop(0,'rgba(146,194,240,.72)');G.addColorStop(.6,'rgba(170,208,244,.34)');G.addColorStop(1,'rgba(190,220,248,0)')}else{G.addColorStop(0,'#BBDAF7');G.addColorStop(1,'#E8F3FE')}c.globalAlpha=clamp(pull/40,0,1);c.fillStyle=G;c.fillRect(0,0,w,H);c.globalAlpha=1;
  const speed=P.m==='fly'?260*Math.sin(Math.PI*clamp(P.u,0,1))+40:16;for(const q of P.cl){q.x-=speed*q.k*dt;if(q.x<-50)q.x=w+50;cloud(c,q.x,o*.55+(pull+o*.3)*q.y,q.k)}
  /* contrails, one per engine */
  for(const p of P.tr)p.a+=dt;P.tr=P.tr.filter(p=>p.a<.95);c.lineCap='round';for(const off of[-6,9])for(let i=1;i<P.tr.length;i++){const a=P.tr[i-1],b=P.tr[i],l=1-b.a/.95;c.strokeStyle=`rgba(255,255,255,${l*.95})`;c.lineWidth=2.5+b.a*9;c.beginPath();c.moveTo(a.x,a.y+off+a.a*5);c.lineTo(b.x,b.y+off+b.a*5);c.stroke()}
  /* plane */
  if(PI.complete){c.save();c.translate(P.x,P.y);c.rotate(P.r);c.drawImage(PI,clamp(Math.round(P.f),0,FN-1)*FW,0,FW,FH,-PW/2,-PHh/2,PW,PHh);c.restore()}
  /* the page edge */
+ if(s.n==='home'){c.restore();return}/* home has one continuous sky, so no edge */
  c.fillStyle=P.bg;c.beginPath();c.moveTo(0,H+1);const st=clamp(pull/TH,0,1.3);for(let x=0;x<=w;x+=4){let y;if(P.m==='drag')y=13*st*(1-g(x,P.fx,w*.3));else{const k=x-P.x,wk=clamp((P.x+40)/80,0,1)*P.wob;y=wk*(20*g(k,-34,k<-34?44:34)+(k<-34?8*Math.exp((k+34)/90)*(1-Math.exp((k+34)/26))*(1+Math.sin((k+34)/13)):0))+13*P.sag*(1-g(x,P.fx,w*.3))}c.lineTo(x,H-Math.max(0,y))}c.lineTo(w,H+1);c.fill();c.restore()}
 function loop(t){if(!P)return;const dt=Math.min(.04,(t-P.t)/1000);P.t=t;const p=P;if(top()!==p.s||S.load)return kill();const mid=p.o*.75+p.pull*.5;
  if(p.m==='drag'){const q=clamp(p.pull/TH,0,1.4),x=mixn(-PW*.7,p.w*.25,e3(Math.min(1,q))),up=clamp((q-.85)/.4,0,1);p.x+=(x-p.x)*Math.min(1,dt*22);p.y=mid+9-up*6;p.r+=((-.17*up)-p.r)*Math.min(1,dt*14);p.f=4+Math.sin(t/420)*.7;if(p.pull>=TH&&!p.buz){p.buz=1;tick()}if(p.pull<TH-8)p.buz=0}
