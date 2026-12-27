@@ -3,7 +3,7 @@ import re,os,shutil,json,base64,glob
 P='node_modules/'
 D=json.load(open('design.json'));V=D['version'];os.makedirs('www',exist_ok=True);os.makedirs('dist',exist_ok=True)
 app=''.join(open(f'src/app{i}.js').read() for i in (1,2,3));data=open('src/base.js').read()+open('src/data3.js').read()+open('src/hotels2.js').read()+f'\nconst VER={json.dumps(V)};\n';app+=open('src/rooms.js').read()+open('src/refresh.js').read()+open('src/update.js').read()+open('src/push.js').read()+open('src/boot.js').read()
-W={'regular':set(),'duotone':{'credit-card','bed','crown-simple','couch'},'fill':{'heart','star','airplane','check-circle','map-pin','seal-check','seal-percent','building-office','airplane-tilt','suitcase-rolling','compass','ticket','user'},'bold':{'arrow-right','minus','plus','check'}}
+W={'regular':set(),'duotone':{'credit-card','bed','crown-simple','couch'},'fill':{'moon','heart','star','airplane','check-circle','map-pin','seal-check','seal-percent','building-office','airplane-tilt','suitcase-rolling','compass','ticket','user'},'bold':{'arrow-right','minus','plus','check'}}
 names={os.path.basename(f)[:-4] for f in glob.glob(P+'@phosphor-icons/core/assets/regular/*.svg')}
 W['regular']={t for t in re.findall(r"'([a-z]+(?:-[a-z]+)*)'",app+data) if t in names}
 out={}
@@ -16,7 +16,7 @@ wh=svg.replace('#454597','#fff');part=lambda c:re.search(rf'<g class="{c}".*?</g
 riy=open('src/riyal.svgpart').read()
 b64=lambda f:base64.b64encode(open(f,'rb').read()).decode()
 face=lambda f,r:f"@font-face{{font-family:Tj;font-weight:100 900;font-display:block;src:url(data:font/woff2;base64,{b64(f)}) format('woff2');unicode-range:{r}}}"
-ff=face(glob.glob(P+'@fontsource-variable/schibsted-grotesk/files/*latin-wght-normal.woff2')[0],'U+0000-00FF,U+2000-206F,U+2212')+face(P+'@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2','U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC')
+ff=face(glob.glob(P+'@fontsource-variable/schibsted-grotesk/files/*latin-wght-normal.woff2')[0],'U+0000-00FF,U+2000-206F,U+2212')+face('src/fonts/arabic.woff2','U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC').replace('font-weight:100 900','font-weight:100 900;size-adjust:93%')
 js=f"const ICONS={json.dumps(out)};const RIY='{riy}';const LOGO=`<svg viewBox=\"0 0 92 43\" role=\"img\" aria-label=\"Tjwaal\">{svg}</svg>`,LOGOW=`<svg class=\"logo\" viewBox=\"0 0 92 43\" role=\"img\" aria-label=\"Tjwaal\">{wh}</svg>`;const CITY={open('src/cities.json').read()};\n"+data+app
 import sprites
 i3css,i3n,fly,flyn=sprites.make()

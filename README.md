@@ -41,6 +41,7 @@ The signing key is not in this repo. Android accepts a new APK over the installe
 | `src/app1.js`, `app2.js`, `app3.js` | Screens and behaviour |
 | `src/base.js`, `src/data3.js` | Cities, hotels, airports, offers |
 | `src/app.css`, `src/v4.css` | Styles. Later rules in `v4.css` win |
+| `src/fonts/arabic.woff2` | Arabic font, made lighter by `tools/arabic_font.py` (change `LOW` and `HIGH` there) |
 | `theme.py` | The coral theme, applied during the build |
 | `src/update.js` | Update screens inside the app |
 | `icons3d/` | 3D tab icons: rendered frames and the Blender script |

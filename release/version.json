@@ -1,12 +1,12 @@
 {
-  "build": 114,
-  "version": "1.8",
+  "build": 116,
+  "version": "1.9",
   "app": 1,
-  "size": 5264499,
-  "sha256": "b6684efe32c003e9cd5a758879bcb3b308717e888c344404d5913ed666836916",
-  "source": "1f81b8f152985ee19ede660707d0945678a5fcd269015b2d33bd803aac36d4c3",
+  "size": 5264941,
+  "sha256": "c5b209a0ea3c0009783b41af15d0d3ced936545259ee00feb6708e129e257291",
+  "source": "d33cb7fa2178905df224bf18ec2d08096f804aac25dacfed90147884d7214da2",
   "notes": {
-    "en": "A soft cloudy sky at the top of home that fades as you scroll.",
-    "ar": "سماء غائمة هادئة أعلى الرئيسية تتلاشى مع التمرير."
+    "en": "New hotel search animation, grid view for hotels, swap buttons for every flight type, and lighter Arabic text.",
+    "ar": "حركة جديدة للبحث عن الفنادق، وعرض شبكي، وزر تبديل المدن لكل أنواع الرحلات، وخط عربي أخف."
   }
 }

@@ -1,7 +1,7 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "notes": {
-    "en": "A soft cloudy sky at the top of home that fades as you scroll.",
-    "ar": "سماء غائمة هادئة أعلى الرئيسية تتلاشى مع التمرير."
+    "en": "New hotel search animation, grid view for hotels, swap buttons for every flight type, and lighter Arabic text.",
+    "ar": "حركة جديدة للبحث عن الفنادق، وعرض شبكي، وزر تبديل المدن لكل أنواع الرحلات، وخط عربي أخف."
   }
 }
