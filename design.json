@@ -1,7 +1,7 @@
 {
-  "version": "1.5",
+  "version": "1.5.2",
   "notes": {
-    "en": "Greeting, notifications and profile at the top of home, and a Wishlist in the bottom bar.",
-    "ar": "الترحيب والإشعارات والحساب أعلى الرئيسية، والمفضلة في الشريط السفلي."
+    "en": "Fixes a start problem in 1.5. New greeting, notifications, profile and Wishlist.",
+    "ar": "إصلاح مشكلة بدء التشغيل في 1.5، مع الترحيب والإشعارات والحساب والمفضلة."
   }
 }

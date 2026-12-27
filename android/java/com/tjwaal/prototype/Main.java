@@ -13,7 +13,7 @@ public class Main extends Activity {
   void inset(){ if(ready) w.evaluateJavascript("setInsets("+(topPx/getResources().getDisplayMetrics().density)+")",null); }
   void dark(boolean d){ int f=BASE; if(!d){ f|=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR; if(Build.VERSION.SDK_INT>=26) f|=0x10; } int bg=Color.WHITE; f|=(d&&Build.VERSION.SDK_INT>=26)?0x10:0; getWindow().setNavigationBarColor(Build.VERSION.SDK_INT<26?Color.BLACK:bg); if(root!=null) root.setBackgroundColor(bg); getWindow().getDecorView().setSystemUiVisibility(f); }
   void hap(final int k){ runOnUiThread(new Runnable(){public void run(){ w.performHapticFeedback(k,HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING); }}); }
-  static final String FEED="https://raw.githubusercontent.com/ozeerux/Tjwaal-Mobile-App/main/release/";
+  static final String FEED="https://raw.githubusercontent.com/ozeerux/Tjwaal-Mobile-App/main/release/ https://ozeerux.github.io/Tjwaal-Mobile-App/release/ https://cdn.jsdelivr.net/gh/ozeerux/Tjwaal-Mobile-App@main/release/";
   Updater up; volatile boolean busy=false;
   void tell(final String state,final String data){ runOnUiThread(new Runnable(){public void run(){ w.evaluateJavascript("window.TjUp&&TjUp("+org.json.JSONObject.quote(state)+","+(data==null?"null":org.json.JSONObject.quote(data))+")",null); }}); }
   int bundledBuild(){ try{ java.io.InputStream in=getAssets().open("version.json"); byte[] b=new byte[8192]; int n=in.read(b); in.close(); return Updater.build(new String(b,0,n,"UTF-8")); }catch(Exception e){ return 0; } }

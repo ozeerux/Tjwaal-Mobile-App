@@ -1,12 +1,12 @@
 {
-  "build": 105,
-  "version": "1.5",
+  "build": 108,
+  "version": "1.5.2",
   "app": 1,
-  "size": 4490112,
-  "sha256": "8516d399683d8bcc4fe509a59df2aa6748fe139319a9922725839e6152811c74",
-  "source": "fdd69dc5d6b7748b02eee2a7d365728aa8777fe32dab4828102b071fba293968",
+  "size": 4491602,
+  "sha256": "7dd1ebf8df99b5c2a5bd093730b44bcfd420d5c0bf6145a511b63474cb5e6dd4",
+  "source": "6cd2b5ba5e4ad6ee069aef11a2c7d4b071ad95a1f6686d4935bb240eb89bc7d3",
   "notes": {
-    "en": "Greeting, notifications and profile at the top of home, and a Wishlist in the bottom bar.",
-    "ar": "الترحيب والإشعارات والحساب أعلى الرئيسية، والمفضلة في الشريط السفلي."
+    "en": "Fixes a start problem in 1.5. New greeting, notifications, profile and Wishlist.",
+    "ar": "إصلاح مشكلة بدء التشغيل في 1.5، مع الترحيب والإشعارات والحساب والمفضلة."
   }
 }

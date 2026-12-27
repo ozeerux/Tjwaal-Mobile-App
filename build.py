@@ -2,7 +2,7 @@ import sys,os;os.chdir(os.path.dirname(os.path.abspath(__file__)));sys.path[:0]=
 import re,os,shutil,json,base64,glob
 P='node_modules/'
 D=json.load(open('design.json'));V=D['version'];os.makedirs('www',exist_ok=True);os.makedirs('dist',exist_ok=True)
-app=''.join(open(f'src/app{i}.js').read() for i in (1,2,3));data=open('src/base.js').read()+open('src/data3.js').read()+open('src/hotels2.js').read()+f'\nconst VER={json.dumps(V)};\n';app+=open('src/rooms.js').read()+open('src/refresh.js').read()+open('src/update.js').read()
+app=''.join(open(f'src/app{i}.js').read() for i in (1,2,3));data=open('src/base.js').read()+open('src/data3.js').read()+open('src/hotels2.js').read()+f'\nconst VER={json.dumps(V)};\n';app+=open('src/rooms.js').read()+open('src/refresh.js').read()+open('src/update.js').read()+open('src/boot.js').read()
 W={'regular':set(),'duotone':{'credit-card','bed','crown-simple','couch'},'fill':{'heart','star','airplane','check-circle','map-pin','seal-check','seal-percent','building-office','airplane-tilt','suitcase-rolling','compass','ticket','user'},'bold':{'arrow-right','minus','plus','check'}}
 names={os.path.basename(f)[:-4] for f in glob.glob(P+'@phosphor-icons/core/assets/regular/*.svg')}
 W['regular']={t for t in re.findall(r"'([a-z]+(?:-[a-z]+)*)'",app+data) if t in names}

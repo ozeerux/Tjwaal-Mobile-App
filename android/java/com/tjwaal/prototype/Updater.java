@@ -8,8 +8,8 @@ import java.util.zip.*;
 public class Updater {
   public interface Progress { void at(int percent); }
   static final int NATIVE=1; static final long MAX=40L*1024*1024;
-  final File dir; final int bundled; final String base; String latest;
-  public Updater(File dir,int bundled,String base){ this.dir=dir; this.bundled=bundled; this.base=base; dir.mkdirs(); }
+  final File dir; final int bundled; final String[] bases; int at=0; String latest;
+  public Updater(File dir,int bundled,String base){ this.dir=dir; this.bundled=bundled; this.bases=base.split(" "); dir.mkdirs(); }
 
   static String num(String j,String k){ Matcher m=Pattern.compile("\""+k+"\"\\s*:\\s*(\\d+)").matcher(j); return m.find()?m.group(1):"0"; }
   static int build(String j){ return Integer.parseInt(num(j,"build")); }
@@ -29,18 +29,23 @@ public class Updater {
 
   /** "latest", "new" or "apk"; the manifest text is kept in latest. */
   public String check() throws IOException {
-    ByteArrayOutputStream o=new ByteArrayOutputStream(); get(base+"version.json?t="+System.currentTimeMillis(),o,64*1024,0,null);
-    String j=o.toString("UTF-8"); int b=build(j); if(b==0) throw new IOException("bad manifest");
+    String j=null; IOException last=null;
+    for(int i=0;i<bases.length&&j==null;i++) try{ ByteArrayOutputStream o=new ByteArrayOutputStream(); get(bases[i]+"version.json?t="+System.currentTimeMillis(),o,64*1024,0,null); String s=o.toString("UTF-8"); if(build(s)==0) throw new IOException("bad manifest"); j=s; at=i; }catch(IOException e){ last=e; }
+    if(j==null) throw last; int b=build(j);
     latest=j; if(b<=installed()||b==read("bad")) return "latest";
     return Integer.parseInt(num(j,"app"))>NATIVE?"apk":"new";
   }
   public void install(Progress p) throws Exception {
     String j=latest; if(j==null){ check(); j=latest; } int b=build(j); long size=Long.parseLong(num(j,"size")); String sum=str(j,"sha256");
     File z=new File(dir,"download.zip"),tmp=new File(dir,"unpack"); wipe(tmp);
-    MessageDigest md=MessageDigest.getInstance("SHA-256");
-    OutputStream o=new java.security.DigestOutputStream(new FileOutputStream(z),md); try{ get(base+"design.zip?b="+b+"-"+sum,o,MAX,size,p); } finally{ o.close(); }
-    StringBuilder h=new StringBuilder(); for(byte x:md.digest()) h.append(String.format("%02x",x));
-    if(!h.toString().equals(sum)){ z.delete(); throw new IOException("checksum"); }
+    IOException last=null; boolean got=false;
+    for(int i=0;i<bases.length&&!got;i++) try{
+      MessageDigest md=MessageDigest.getInstance("SHA-256");
+      OutputStream o=new java.security.DigestOutputStream(new FileOutputStream(z),md); try{ get(bases[(at+i)%bases.length]+"design.zip?b="+b+"-"+sum,o,MAX,size,p); } finally{ o.close(); }
+      StringBuilder h=new StringBuilder(); for(byte x:md.digest()) h.append(String.format("%02x",x));
+      if(!h.toString().equals(sum)) throw new IOException("checksum"); got=true;
+    }catch(IOException e){ last=e; }
+    if(!got){ z.delete(); throw last; }
     unzip(z,tmp); z.delete(); if(!new File(tmp,"index.html").isFile()) throw new IOException("no page");
     File to=new File(dir,"design-"+b); wipe(to); if(!tmp.renameTo(to)) throw new IOException("move");
     int old=read("current"); write("tries",0); write("current",b);

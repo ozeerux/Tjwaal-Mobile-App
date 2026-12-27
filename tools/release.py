@@ -20,3 +20,4 @@ else:
     v={'build':old['build']+1,'version':d['version'],'app':1,'size':len(b),'sha256':hashlib.sha256(b).hexdigest(),'source':h,'notes':d['notes']}
     open('release/version.json','w').write(json.dumps(v,ensure_ascii=False,indent=2)+'\n');print('Released build',v['build'],'version',v['version'],len(b)//1024,'KB')
 open('www/version.json','w').write(json.dumps(v,ensure_ascii=False))
+sys.path.insert(0,'tools');import web;web.make(v)

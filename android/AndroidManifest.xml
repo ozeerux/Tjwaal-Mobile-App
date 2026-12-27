@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.tjwaal.preview" android:versionCode="100" android:versionName="1.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.tjwaal.preview" android:versionCode="101" android:versionName="1.1">
 <uses-permission android:name="android.permission.INTERNET"/>
 <application android:label="Tjwaal Preview" android:icon="@mipmap/ic" android:theme="@style/T" android:supportsRtl="true" android:allowBackup="false" android:hardwareAccelerated="true">
 <activity android:name="com.tjwaal.prototype.Main" android:exported="true" android:screenOrientation="portrait" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden|locale|layoutDirection|uiMode|fontScale|smallestScreenSize|screenLayout">

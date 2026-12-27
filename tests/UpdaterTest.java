@@ -13,6 +13,8 @@ public class UpdaterTest {
     u.start(); ok("a design that never starts is dropped",u.start()==null); ok("and is not offered again",u.check().equals("latest"));
     ok("a newer APK wins",new Updater(d,b,base).start()==null);
     try{ new Updater(new File(a[0]+"-x"),0,base+"missing/").check(); ok("missing file is an error",false); }catch(IOException e){ ok("missing file is an error",true); }
+    ok("a blocked address falls back to the next",new Updater(new File(a[0]+"-z"),b-1,"https://blocked.invalid/ "+base).check().equals("new"));
+    Updater f=new Updater(new File(a[0]+"-w"),b-1,"https://blocked.invalid/ "+base); f.at=0; f.install(null); ok("and downloads from it",f.start()!=null);
     Updater t=new Updater(new File(a[0]+"-y"),b-1,base); t.check(); t.latest=t.latest.replaceAll("\"sha256\": *\"..","\"sha256\": \"zz"); try{ t.install(null); ok("damaged download is refused",false); }catch(IOException e){ ok("damaged download is refused",t.start()==null); }
   }
 }

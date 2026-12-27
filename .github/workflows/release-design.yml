@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency: release-design
 jobs:
   release:
@@ -21,9 +22,13 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python3 tools/release.py
       - run: |
-          git add release
+          git add release app index.html .nojekyll
           if git diff --cached --quiet; then echo "Nothing to release"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Release design build $(python3 -c "import json;print(json.load(open('release/version.json'))['build'])")"
           git push
+          # a push made by a workflow does not refresh GitHub Pages, so ask for it
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
