@@ -2,7 +2,7 @@ import sys,os;os.chdir(os.path.dirname(os.path.abspath(__file__)));sys.path[:0]=
 import re,os,shutil,json,base64,glob
 P='node_modules/'
 D=json.load(open('design.json'));V=D['version'];os.makedirs('www',exist_ok=True);os.makedirs('dist',exist_ok=True)
-app=''.join(open(f'src/app{i}.js').read() for i in (1,2,3));data=open('src/base.js').read()+open('src/data3.js').read()+f'\nconst VER={json.dumps(V)};\n';app+=open('src/update.js').read()
+app=''.join(open(f'src/app{i}.js').read() for i in (1,2,3));data=open('src/base.js').read()+open('src/data3.js').read()+f'\nconst VER={json.dumps(V)};\n';app+=open('src/refresh.js').read()+open('src/update.js').read()
 W={'regular':set(),'duotone':{'credit-card','bed','crown-simple','couch'},'fill':{'heart','star','airplane','check-circle','map-pin','seal-check','seal-percent','building-office','airplane-tilt','suitcase-rolling','compass','ticket','user'},'bold':{'arrow-right','minus','plus','check'}}
 names={os.path.basename(f)[:-4] for f in glob.glob(P+'@phosphor-icons/core/assets/regular/*.svg')}
 W['regular']={t for t in re.findall(r"'([a-z]+(?:-[a-z]+)*)'",app+data) if t in names}
@@ -19,8 +19,8 @@ face=lambda f,r:f"@font-face{{font-family:Tj;font-weight:100 900;font-display:bl
 ff=face(glob.glob(P+'@fontsource-variable/schibsted-grotesk/files/*latin-wght-normal.woff2')[0],'U+0000-00FF,U+2000-206F,U+2212')+face(P+'@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2','U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC')
 js=f"const ICONS={json.dumps(out)};const RIY='{riy}';const LOGO=`<svg viewBox=\"0 0 92 43\" role=\"img\" aria-label=\"Tjwaal\">{svg}</svg>`,LOGOW=`<svg class=\"logo\" viewBox=\"0 0 92 43\" role=\"img\" aria-label=\"Tjwaal\">{wh}</svg>`;const CITY={open('src/cities.json').read()};\n"+data+app
 import sprites
-i3css,i3n=sprites.make()
-js='const I3N='+json.dumps(i3n)+';'+js
+i3css,i3n,fly,flyn=sprites.make()
+js='const I3N='+json.dumps(i3n)+f',FLY={json.dumps(fly)},FLYN={json.dumps(flyn)};'+js
 extra=".oc{height:166px;border-radius:18px}.hi2{height:148px}.dc{height:190px;border-radius:18px}.rp2{height:132px}.sm2{height:130px;border-radius:12px;margin-bottom:10px}.th2{width:76px;height:76px;border-radius:14px;flex:none}"
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Tjwaal v{V}</title><style>{ff}{open('src/app.css').read()}{extra}{open('src/v4.css').read()}{i3css}</style></head><body><div id="app"><div id="scr"></div><nav id="tabs" class="hide"></nav><div id="dim"></div><div id="sheet" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div><div id="splash"><div id="s1" class="h">{sv(part("lid"),"top:99.6%")}</div><div id="s2" class="h">{sv(part("base"),"top:0")}</div><div id="s3">{sv(part("trail")+part("plane")+part("word"))}</div></div></div><script>(()=>{{{js}}})()</script></body></html>'''
 CORAL='brand' not in sys.argv

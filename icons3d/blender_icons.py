@@ -91,9 +91,9 @@ def wing(a,ca,ta,b,cb,tb,m,up=(0,0,1),par=None,cap=None):
     for j in range(len(S)-1):
         for i in range(n):q=(i+1)%n;f.append((j*n+i,j*n+q,(j+1)*n+q,(j+1)*n+i))
     f.append(tuple(range(n)));f.append(tuple(reversed(range((len(S)-1)*n,len(S)*n))));return mesh(v,f,m,par=par)
-def plane(t=1,roll=0,lift=0,pitch=0):
+def plane(t=1,roll=0,lift=0,pitch=0,yaw=-28,clouds=True):
     wh=mat('wh','FBFBFE',.25,coat=.7);ind=mat('ind','2F3D8C',.28,coat=.7);teal=mat('teal','489F9E',.28,coat=.7);dk=mat('dk','1C2450',.1,coat=1);gy=mat('gy','C9CEDF',.35,metal=.3);cl=mat('cl','FFFFFF',.95)
-    P=empty((0.05,0,1.75+lift));P.rotation_euler=(R(roll),R(-17-pitch),R(-28));L=[(-1.9,.03),(-1.8,.1),(-1.5,.2),(-1.05,.33),(-.55,.4),(0,.415),(.9,.415),(1.25,.39),(1.5,.33),(1.7,.23),(1.82,.12),(1.86,.02)]
+    P=empty((0.05,0,1.75+lift));P.rotation_euler=(R(roll),R(-17-pitch),R(yaw));L=[(-1.9,.03),(-1.8,.1),(-1.5,.2),(-1.05,.33),(-.55,.4),(0,.415),(.9,.415),(1.25,.39),(1.5,.33),(1.7,.23),(1.82,.12),(1.86,.02)]
     b=lathe(L,wh,rot=(0,90,0),n=64,par=P);b.modifiers.new('s','SUBSURF').render_levels=2
     # belly
     q=lathe([(z,r*1.006) for z,r in L[2:-2]],ind,rot=(0,90,0),n=64,par=P)
@@ -107,6 +107,10 @@ def plane(t=1,roll=0,lift=0,pitch=0):
     wing((-1.1,0,.2),.85,.14,(-1.82,0,1.12),.42,.07,ind,up=(0,1,0),par=P);wing((-1.52,0,.7),.62,.125,(-1.67,0,.9),.53,.11,teal,up=(0,1.1,0),par=P)
     # cockpit
     for y,sx in((-.13,1),(.13,1)):sph(.12,(1.52,y,.22),dk,sc=(.95,.85,.5),par=P)
+    if not clouds:
+        for o in bpy.data.objects:
+            if o.is_shadow_catcher:o.hide_render=True
+        return
     for x,y,z,s in((-.82,-.95,.3,.84),(1.2,.35,.22,.7)):
         mb=bpy.data.metaballs.new('cl');mb.resolution=mb.render_resolution=.05;mb.threshold=.55;o=bpy.data.objects.new('cl',mb);bpy.context.collection.objects.link(o);mb.materials.append(cl);d=Vector((.746,.666,0))
         for a,c,r in((-.62,.02,.42),(-.25,.2,.56),(.2,.3,.62),(.6,.08,.48),(.95,-.02,.34),(-.95,-.04,.3),(0,-.02,.5),(.4,-.02,.46)):
@@ -185,10 +189,12 @@ def visa(t=1,st=0):
     # paper and stamp
     box((1.35,1.0,.05),(.95,-.98,.03),wh,.03,rot=(0,0,-6));o=tube([(.24*math.cos(a*math.pi/12),.24*math.sin(a*math.pi/12),0) for a in range(25)],.02,teal);o.location=(.72,-1.0,.06);box((.3,.07,.02),(.72,-1.0,.06),teal,.005,rot=(0,0,18))
     S=empty((1.24,-.92,.06+st));box((.52,.4,.13),(0,0,.09),dk,.03,par=S);box((.56,.44,.12),(0,0,.2),wd,.05,par=S);lathe([(.24,.1),(.34,.075),(.5,.07),(.62,.12),(.72,.16),(.82,.145),(.88,.07),(.89,.01)],wd,n=40,par=S)
-OB={'hotel':(hotel,5.3,1.75),'flight':(plane,4.75,1.42),'package':(case,4.85,1.55),'cruise':(ship,5.0,.95),'visa':(visa,4.5,1.15)}
+def fly(roll=0):plane(roll=roll,pitch=-11,yaw=8,clouds=False)   # nose to the right, for pull to refresh
+OB={'fly':(fly,4.9,1.8),'hotel':(hotel,5.3,1.75),'flight':(plane,4.75,1.42),'package':(case,4.85,1.55),'cruise':(ship,5.0,.95),'visa':(visa,4.5,1.15)}
 def ease(u):return u*u*(3-2*u)
 def frames(k):
     if k=='hotel':return[dict(t=i/9) for i in range(10)]
+    if k=='fly':return[dict(roll=x) for x in(-26,-19,-12,-6,0,6,12,19,26)]
     if k=='flight':return[dict(roll=-20*math.sin(2*math.pi*u)*(1-.35*u),lift=.34*math.sin(math.pi*u),pitch=9*math.sin(math.pi*u)) for u in[i/13 for i in range(14)]]
     if k=='cruise':return[dict(roll=5*math.sin(2*math.pi*u),pitch=-3.5*math.sin(2*math.pi*u+.6)+3.5*math.sin(.6),bob=.07*math.sin(math.pi*2*u)) for u in[i/10 for i in range(10)]]
     if k=='visa':return[dict(st=x) for x in(.0,.3,.52,.6,.5,.24,0,.07,.03,0)]

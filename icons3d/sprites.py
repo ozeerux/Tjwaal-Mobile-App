@@ -13,4 +13,10 @@ def make():
         def b(im,q):
             o=io.BytesIO();im.save(o,'WEBP',quality=q,method=6);return 'data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()
         a=b(sh,80);c=b(ims[-1] if k=='hotel' else ims[0],88);css+=f'.i3[data-k={k}]{{background-image:url({a})}}.il-{k}{{background-image:url({c})}}';n[k]=len(ims);print(k,len(ims),len(a)//1024,'KB')
-    return css,n
+    # plane for pull to refresh: 9 banking frames, nose to the right
+    from PIL import ImageEnhance
+    ims=[Image.open(f).convert('RGBA') for f in sorted(glob.glob('icons3d/frames/fly0*.png'))];bs=[i.getchannel('A').getbbox() for i in ims]
+    bb=(min(b[0] for b in bs)-4,min(b[1] for b in bs)-4,max(b[2] for b in bs)+4,max(b[3] for b in bs)+4);W=300;H=round(W*(bb[3]-bb[1])/(bb[2]-bb[0]));sh=Image.new('RGBA',(W*len(ims),H))
+    for i,im in enumerate(ims):
+        a=im.getchannel('A');im=ImageEnhance.Brightness(im.convert('RGB')).enhance(1.27);im.putalpha(a);sh.paste(im.crop(bb).resize((W,H),Image.LANCZOS),(i*W,0))
+    return css,n,b(sh,84),[W,H,len(ims)]

@@ -1,12 +1,12 @@
 {
-  "build": 100,
-  "version": "1.0",
+  "build": 101,
+  "version": "1.1",
   "app": 1,
-  "size": 4008118,
-  "sha256": "6a92ff2392b38702f00ceb0d10bcff8506183e7c916964efe73effee913fb939",
-  "source": "c39404eab8a3f3a73779672c44f85d7ead8bb1125b5e0e369c4d9cc145b21cca",
+  "size": 3900036,
+  "sha256": "4b08ed4c069336675cc06b26d4cb64684b3ab4b247b10fe09c8100dc8cdb744b",
+  "source": "1d5ab75b5c7023e6f572caa048eabf4b84ac66e3010b378a681584eb4f18a022",
   "notes": {
-    "en": "Design updates now arrive inside the app.",
-    "ar": "تصل تحديثات التصميم الآن داخل التطبيق."
+    "en": "Pull down to refresh and watch the plane take off. Cleaner 3D icons without shadows.",
+    "ar": "اسحب للأسفل للتحديث وشاهد الطائرة تقلع. أيقونات ثلاثية الأبعاد أنقى بلا ظلال."
   }
 }

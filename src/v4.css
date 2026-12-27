@@ -130,3 +130,7 @@ body{font-size:14px}h1{font-size:23px;letter-spacing:-.6px}h2{font-size:17px;let
 .upb{width:100%;height:6px;border-radius:3px;background:var(--l);overflow:hidden}.upb i{display:block;height:100%;border-radius:3px;background:var(--i);transform-origin:0 0;transition:transform .25s}[dir=rtl] .upb i{transform-origin:100% 0}
 #upbar{position:absolute;inset-inline:16px;bottom:calc(84px + var(--sb));z-index:6;display:flex;align-items:center;background:#222;color:#fff;border-radius:16px;padding-inline-start:14px;box-shadow:0 14px 30px -14px #0009;animation:up .5s var(--e) both}#upbar .g{display:flex;align-items:center;gap:10px;min-height:52px;text-align:start;font-size:14px}#upbar b{font-weight:500;flex:1}#upbar u{text-underline-offset:3px;font-weight:600}#upbar .i{width:18px;height:18px;color:#fff}
 #tabs.hide~#upbar{display:none}
+
+/* pull to refresh */
+.ptr{position:absolute;left:0;width:100%;z-index:1;pointer-events:none}.ptrb{z-index:2;will-change:transform}
+.pt .ht0{background:none}.scr>.ht0{position:relative}
