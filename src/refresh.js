@@ -1,6 +1,6 @@
 /* pull to refresh: the page stretches like a sheet, the 3D plane rolls in under your finger,
    then takes off left to right and the page edge ripples in its wake */
-{const PI=new Image();PI.src=FLY;const [FW,FH,FN]=FLYN,TH=96,HOLD=128,PW=104,PHh=PW*FH/FW,ok=['home','offers','trips','account','hotels','flights'];
+{const PI=new Image();PI.src=FLY;const [FW,FH,FN]=FLYN,TH=96,HOLD=128,PW=104,PHh=PW*FH/FW,ok=['home','offers','trips','account','saved','hotels','flights'];
 const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s)),e3=t=>1-(1-t)**3;
 let d=null,P=null;
 function open(s){const b=$('.body',s.el),cv=document.createElement('canvas');cv.className='ptr';cv.setAttribute('aria-hidden','true');s.el.append(cv);s.el.classList.add('pt');

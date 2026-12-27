@@ -1,12 +1,12 @@
 {
-  "build": 104,
-  "version": "1.4",
+  "build": 105,
+  "version": "1.5",
   "app": 1,
-  "size": 4487794,
-  "sha256": "b40daaa0ebdf9ff83d5ff677213d29030ea9aa6e30439639c8769c724618d814",
-  "source": "95e893c4959600c0531b52488761f0e473f2afd85d0d8fe980ae52d747ffd98e",
+  "size": 4490112,
+  "sha256": "8516d399683d8bcc4fe509a59df2aa6748fe139319a9922725839e6152811c74",
+  "source": "fdd69dc5d6b7748b02eee2a7d365728aa8777fe32dab4828102b071fba293968",
   "notes": {
-    "en": "New home headline, room options with 3D rooms, payment logos, 8 or more hotels in every city, and a loader when you filter.",
-    "ar": "عنوان جديد للرئيسية، وخيارات غرف بعرض ثلاثي الأبعاد، وشعارات الدفع، و8 فنادق أو أكثر في كل مدينة، ومؤشر تحميل عند التصفية."
+    "en": "Greeting, notifications and profile at the top of home, and a Wishlist in the bottom bar.",
+    "ar": "الترحيب والإشعارات والحساب أعلى الرئيسية، والمفضلة في الشريط السفلي."
   }
 }

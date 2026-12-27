@@ -1,7 +1,7 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "notes": {
-    "en": "New home headline, room options with 3D rooms, payment logos, 8 or more hotels in every city, and a loader when you filter.",
-    "ar": "عنوان جديد للرئيسية، وخيارات غرف بعرض ثلاثي الأبعاد، وشعارات الدفع، و8 فنادق أو أكثر في كل مدينة، ومؤشر تحميل عند التصفية."
+    "en": "Greeting, notifications and profile at the top of home, and a Wishlist in the bottom bar.",
+    "ar": "الترحيب والإشعارات والحساب أعلى الرئيسية، والمفضلة في الشريط السفلي."
   }
 }
