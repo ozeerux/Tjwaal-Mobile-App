@@ -1,7 +1,7 @@
 {
-  "version": "1.9",
+  "version": "2.0",
   "notes": {
-    "en": "New hotel search animation, grid view for hotels, swap buttons for every flight type, and lighter Arabic text.",
-    "ar": "حركة جديدة للبحث عن الفنادق، وعرض شبكي، وزر تبديل المدن لكل أنواع الرحلات، وخط عربي أخف."
+    "en": "New My bookings: your next trip up front with directions, code and help, and everything else sorted by time.",
+    "ar": "حجوزاتي بتصميم جديد: رحلتك القادمة أولًا مع الاتجاهات والرمز والمساعدة، والباقي مرتب حسب الوقت."
   }
 }
