@@ -2,6 +2,7 @@
 import bpy,sys,math
 import blender_icons as B
 from blender_icons import box,cyl,sph,lathe,tube,mat,R
+VIEW='city'
 def shell(w=3.6,d=3.2,h=2.1,wall='F3E4DC',floor='D9B48A'):
     fl=mat('floor',floor,.5);wl=mat('wall',wall,.8);tr=mat('trim','FFFFFF',.5);base=mat('base','FFFFFF',.6)
     box((w+.24,d+.24,.16),(-.0,.0,.08),base,.06)
@@ -12,7 +13,18 @@ def shell(w=3.6,d=3.2,h=2.1,wall='F3E4DC',floor='D9B48A'):
 def window(y,w,z=1.35,h=1.05,x=-1.8,big=False):
     tr=mat('trim','FFFFFF',.5);sky=mat('sky','A9DCF2',.4,emit=.55);sun=mat('bld','7FA9C9',.6,emit=.25);cu=mat('curt','489F9E',.8)
     box((.1,w+.12,h+.12),(x+.02,y,z),tr,.02);box((.06,w,h),(x+.055,y,z),sky,.005)
-    for i,(o,q) in enumerate(((-.36,.42),(-.18,.62),(.02,.36),(.2,.74),(.38,.5))):box((.02,w*.15,h*q),(x+.09,y+w*o,z-h/2+h*q/2),sun,.004)
+    if VIEW=='water':
+        box((.02,w,h*.46),(x+.09,y,z-h*.27),mat('sea','2F86B8',.25,emit=.3),.003);sph(.12,(x+.085,y+w*.27,z+h*.26),mat('sunw','FFE08A',.5,emit=1),sc=(.2,1,1))
+        for o,b in((-.3,-.1),(.05,-.24),(.3,-.36)):box((.02,w*.2,.022),(x+.102,y+w*o,z+h*b),mat('foam','D9F1FB',.5,emit=.4),.003)
+        for o,k in((-.2,1),(.24,.7)):
+            wt=mat('sail','FFFFFF',.6,emit=.35);box((.025,.2*k,.05*k),(x+.105,y+w*o,z-h*.06),mat('hull','B4532F',.6),.008)
+            for t in range(6):box((.02,.15*k*(1-t/6),.045*k),(x+.105,y+w*o,z+(.02+.045*t)*k),wt,.002)
+    elif VIEW=='garden':
+        box((.02,w,h*.3),(x+.09,y,z-h*.35),mat('lawn','7CC48A',.7,emit=.2),.003);sph(.1,(x+.085,y-w*.28,z+h*.3),mat('sunw','FFE08A',.5,emit=1),sc=(.2,1,1))
+        for o,k in((-.33,.9),(-.08,1.2),(.2,.85),(.38,1.1)):
+            box((.02,.035,.2*k),(x+.1,y+w*o,z-h*.2),mat('trunk','8A5A34',.7),.003);sph(.15*k,(x+.1,y+w*o,z-h*.2+.2*k),mat('tree','3E9A67',.7,emit=.12),sc=(.16,1,1.15))
+    else:
+     for i,(o,q) in enumerate(((-.36,.42),(-.18,.62),(.02,.36),(.2,.74),(.38,.5))):box((.02,w*.15,h*q),(x+.09,y+w*o,z-h/2+h*q/2),sun,.004)
     box((.04,.03,h),(x+.1,y,z),tr,.004)
     for s in(-1,1):
         for k in range(3):cyl(.05,h+.34,(x+.13,y+s*(w/2+.1+k*.07),z-.02),cu,bev=.01)
@@ -61,7 +73,8 @@ def suite():
     rug(-1.35,.1,1.5,1.2,'FFFFFF');cyl(.36,.05,(-1.3,.15,.52),mat('wood','A9744A',.45,coat=.2));cyl(.05,.3,(-1.3,.15,.36),mat('gold','E9C46A',.25,metal=.9));sph(.09,(-1.22,.1,.62),mat('leaf','3E9A67',.6));plant(-2.05,-1.2,1.05)
 if __name__=='__main__':
     px,sm=int(sys.argv[1]),int(sys.argv[2])
-    for k,f,o,z in(('std',standard,4.95,1.0),('twin',twin,4.95,1.0),('exec',executive,5.3,1.02),('suite',suite,5.75,1.0)):
+    J=[('std',standard,4.95,1.0,'city'),('twin',twin,4.95,1.0,'city'),('exec',executive,5.3,1.02,'city'),('suite',suite,5.75,1.0,'city'),('std-water',standard,4.95,1.0,'water'),('std-garden',standard,4.95,1.0,'garden'),('exec-water',executive,5.3,1.02,'water'),('exec-garden',executive,5.3,1.02,'garden')]
+    for k,f,o,z,VIEW in J:
         if len(sys.argv)>3 and k not in sys.argv[3].split(','):continue
         s=B.scene(px,sm,o*1.12,z+.12);light();s.render.resolution_y=int(px*.84);f()
         for q in bpy.data.objects:

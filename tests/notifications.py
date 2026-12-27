@@ -8,7 +8,7 @@ with sync_playwright() as p:
     l=lang if w==360 else lang[:2];pg=b.new_context(viewport={'width':w,'height':844},device_scale_factor=2,has_touch=True,is_mobile=True,locale=lang).new_page();pg.on('pageerror',lambda e:errs.append(str(e)));pg.set_default_timeout(5000)
     ok=lambda n,v:print(l,'ok ' if v else 'FAIL',n);V='#scr>.scr:last-child ';T=lambda q,ms=700:(pg.locator(V+q).first.tap(),pg.wait_for_timeout(ms));S=lambda n:pg.screenshot(path=f'tests/shots/{l}-nt-{n}.png');nm='عزير أحمد' if l=='ar' else 'Ozeer Ahmed'
     pg.goto('file://'+os.path.abspath('www/index.html')+'#nosplash');pg.evaluate("setInsets(34);A.guestIn()");pg.wait_for_timeout(2200)
-    ok('greeting',nm in pg.locator('.gr9').inner_text());ok('4 unread',pg.locator('.bl9 i').inner_text()=='4');S('home')
+    ok('greeting',pg.locator(V+'.gr9 b').inner_text() in('Marhaban','مرحبًا'));ok('4 unread',pg.locator('.bl9 i').inner_text()=='4');S('home')
     a=pg.locator('.gr9').bounding_box();c=pg.locator('.hl9').bounding_box();f=pg.locator('.fd9').bounding_box();ok('order: greeting, headline, search',a['y']<c['y']<f['y'])
     T('.bl9',900);S('list');ok('list',pg.locator(V+'.nt9').count()==4);T('.nt9[data-v=n1]',1000);ok('opens hotel',pg.locator(V+'.rc9s').count()==1);pg.evaluate('goBack()');pg.wait_for_timeout(700);ok('marked read',pg.locator(V+'.nt9.un').count()==3);T('.nt9[data-v=n3]',1000);ok('opens cruises',pg.evaluate("S.mode")=='cruise' and pg.locator(V+'.t3').count()==1);ok('count drops',pg.locator('.bl9 i').inner_text()=='2')
     T('.bl9',900);T('[data-a=nall]');ok('all read',pg.locator(V+'.nt9.un').count()==0);pg.evaluate('goBack()');pg.wait_for_timeout(700);ok('badge gone',pg.locator(V+'.bl9 i').count()==0)

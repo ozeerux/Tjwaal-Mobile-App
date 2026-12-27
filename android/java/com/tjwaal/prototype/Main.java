@@ -1,5 +1,10 @@
 package com.tjwaal.prototype;
-import android.app.Activity;
+import android.app.*;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import org.json.*;
+import com.tjwaal.preview.R;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -17,15 +22,37 @@ public class Main extends Activity {
   Updater up; volatile boolean busy=false;
   void tell(final String state,final String data){ runOnUiThread(new Runnable(){public void run(){ w.evaluateJavascript("window.TjUp&&TjUp("+org.json.JSONObject.quote(state)+","+(data==null?"null":org.json.JSONObject.quote(data))+")",null); }}); }
   int bundledBuild(){ try{ java.io.InputStream in=getAssets().open("version.json"); byte[] b=new byte[8192]; int n=in.read(b); in.close(); return Updater.build(new String(b,0,n,"UTF-8")); }catch(Exception e){ return 0; } }
-  void open(){ java.io.File f=up.start(); ready=false; w.loadUrl(f==null?"file:///android_asset/index.html":Uri.fromFile(f).toString()); }
+  void open(){ java.io.File f=up.start(); ready=false; started=false; w.loadUrl(f==null?"file:///android_asset/index.html":Uri.fromFile(f).toString()); }
   void work(final boolean install){ if(busy) return; busy=true; new Thread(new Runnable(){public void run(){ try{
       if(!install){ String s=up.check(); tell(s,up.latest); }
       else { up.install(new Updater.Progress(){public void at(int p){ tell("loading",""+p); }}); runOnUiThread(new Runnable(){public void run(){ dark(true); open(); }}); }
     }catch(Exception e){ tell("error",null); } finally{ busy=false; } }}).start(); }
+  /* notifications posted by the app itself, so no server is involved */
+  static final String PERM="android.permission.POST_NOTIFICATIONS"; String waiting,chName="Offers",goTo; boolean started=false; final Handler hd=new Handler(Looper.getMainLooper());
+  void askThenPush(String list,String channel){ waiting=list; chName=channel;
+    if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(PERM)!=PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{PERM},7); else post(); }
+  public void onRequestPermissionsResult(int c,String[] p,int[] g){ if(c==7){ if(g.length>0&&g[0]==PackageManager.PERMISSION_GRANTED) post(); else denied(); } }
+  void denied(){ waiting=null; w.evaluateJavascript("window.TjPush&&TjPush('denied')",null); }
+  boolean allowed(NotificationManager nm){ if(Build.VERSION.SDK_INT<24) return true; try{ return (Boolean)NotificationManager.class.getMethod("areNotificationsEnabled").invoke(nm); }catch(Exception e){ return true; } }
+  void post(){ if(waiting==null) return; final NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE); if(!allowed(nm)){ denied(); return; }
+    if(Build.VERSION.SDK_INT>=26) try{ Class<?> k=Class.forName("android.app.NotificationChannel"); Object ch=k.getConstructor(String.class,CharSequence.class,int.class).newInstance("offers",chName,4); NotificationManager.class.getMethod("createNotificationChannel",k).invoke(nm,ch); }catch(Exception e){ denied(); return; }
+    hd.removeCallbacksAndMessages(null);
+    try{ JSONArray a=new JSONArray(waiting); for(int i=0;i<a.length();i++){ final JSONObject o=a.getJSONObject(i); final int id=100+i; hd.postDelayed(new Runnable(){public void run(){ try{ nm.notify(id,make(id,o)); }catch(Exception e){} }},o.optLong("ms",2000)); } }catch(Exception e){} waiting=null; }
+  Notification make(int id,JSONObject o) throws Exception {
+    Intent in=new Intent(this,Main.class).setAction("open"+id).putExtra("go",o.getString("go")).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_ACTIVITY_CLEAR_TOP);
+    Notification.Builder b=new Notification.Builder(this).setSmallIcon(R.drawable.plane).setColor(0xFFE0314F).setContentTitle(o.getString("t")).setContentText(o.getString("d")).setStyle(new Notification.BigTextStyle().bigText(o.getString("d"))).setAutoCancel(true).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL)
+      .setContentIntent(PendingIntent.getActivity(this,id,in,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
+    String im=o.optString("im"); if(im.matches("[a-z0-9]+")) try{ java.io.InputStream s=getAssets().open("img/"+im+".jpg"); Bitmap p=BitmapFactory.decodeStream(s); s.close(); int q=Math.min(p.getWidth(),p.getHeight()); b.setLargeIcon(Bitmap.createScaledBitmap(Bitmap.createBitmap(p,(p.getWidth()-q)/2,(p.getHeight()-q)/2,q,q),192,192,true)); }catch(Exception e){}
+    if(Build.VERSION.SDK_INT>=26) Notification.Builder.class.getMethod("setChannelId",String.class).invoke(b,"offers");
+    return b.build(); }
+  void take(Intent i){ String g=i==null?null:i.getStringExtra("go"); if(g!=null){ i.removeExtra("go"); goTo=g; follow(); } }
+  void follow(){ if(started&&goTo!=null){ String g=goTo; goTo=null; w.evaluateJavascript("window.openPush&&openPush("+JSONObject.quote(g)+")",null); } }
+  protected void onNewIntent(Intent i){ super.onNewIntent(i); setIntent(i); take(i); }
   class Bridge {
     @JavascriptInterface public void check(){ work(false); }
     @JavascriptInterface public void install(){ work(true); }
-    @JavascriptInterface public void ready(){ up.ready(); }
+    @JavascriptInterface public void ready(){ up.ready(); runOnUiThread(new Runnable(){public void run(){ started=true; follow(); }}); }
+    @JavascriptInterface public void push(final String list,final String channel){ runOnUiThread(new Runnable(){public void run(){ try{ askThenPush(list,channel); }catch(Exception e){ denied(); } }}); }
     @JavascriptInterface public void tick(){ hap(HapticFeedbackConstants.CLOCK_TICK); }
     @JavascriptInterface public void buzz(){ hap(HapticFeedbackConstants.LONG_PRESS); }
     @JavascriptInterface public void dark(final boolean d){ runOnUiThread(new Runnable(){public void run(){ Main.this.dark(d); }}); }
@@ -47,7 +74,7 @@ public class Main extends Activity {
     });
     root.addView(w,new FrameLayout.LayoutParams(-1,-1)); setContentView(root); dark(true);
     root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener(){ public WindowInsets onApplyWindowInsets(View v,WindowInsets i){ topPx=i.getSystemWindowInsetTop(); root.setPadding(i.getSystemWindowInsetLeft(),0,i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom()); inset(); return i.consumeSystemWindowInsets(); }});
-    up=new Updater(new java.io.File(getFilesDir(),"designs"),bundledBuild(),FEED); open();
+    up=new Updater(new java.io.File(getFilesDir(),"designs"),bundledBuild(),FEED); open(); if(b==null) take(getIntent());
   }
   public void onBackPressed(){ w.evaluateJavascript("goBack()",new ValueCallback<String>(){ public void onReceiveValue(String r){ if(!"1".equals(r)) moveTaskToBack(true); }}); }
 }

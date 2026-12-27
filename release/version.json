@@ -1,12 +1,12 @@
 {
-  "build": 108,
-  "version": "1.5.2",
+  "build": 110,
+  "version": "1.6",
   "app": 1,
-  "size": 4491602,
-  "sha256": "7dd1ebf8df99b5c2a5bd093730b44bcfd420d5c0bf6145a511b63474cb5e6dd4",
-  "source": "6cd2b5ba5e4ad6ee069aef11a2c7d4b071ad95a1f6686d4935bb240eb89bc7d3",
+  "size": 4571186,
+  "sha256": "e3f13f70c03b53747dc86fd8cb1fe7fb0e4055d10ec23bd7894fd3890edd59dd",
+  "source": "e122629d3560ab4d20caf7bd1cf7d706a5db9c232c9b3054924514a1dca08378",
   "notes": {
-    "en": "Fixes a start problem in 1.5. New greeting, notifications, profile and Wishlist.",
-    "ar": "إصلاح مشكلة بدء التشغيل في 1.5، مع الترحيب والإشعارات والحساب والمفضلة."
+    "en": "Rooms by view, old prices crossed out, a profile avatar, and offers after you sign in.",
+    "ar": "غرف حسب الإطلالة، والسعر السابق مشطوب، وصورة للحساب، وعروض بعد تسجيل الدخول."
   }
 }

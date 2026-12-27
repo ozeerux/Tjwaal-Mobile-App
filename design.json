@@ -1,7 +1,7 @@
 {
-  "version": "1.5.2",
+  "version": "1.6",
   "notes": {
-    "en": "Fixes a start problem in 1.5. New greeting, notifications, profile and Wishlist.",
-    "ar": "إصلاح مشكلة بدء التشغيل في 1.5، مع الترحيب والإشعارات والحساب والمفضلة."
+    "en": "Rooms by view, old prices crossed out, a profile avatar, and offers after you sign in.",
+    "ar": "غرف حسب الإطلالة، والسعر السابق مشطوب، وصورة للحساب، وعروض بعد تسجيل الدخول."
   }
 }
