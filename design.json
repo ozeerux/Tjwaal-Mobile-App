@@ -1,7 +1,7 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "notes": {
-    "en": "Best hotel deals, featured hotels by city and top destinations on home. Smaller avatar and a simpler search form.",
-    "ar": "أفضل عروض الفنادق وفنادق مميزة حسب المدينة وأبرز الوجهات في الرئيسية، مع صورة حساب أصغر ونموذج بحث أبسط."
+    "en": "A soft cloudy sky at the top of home that fades as you scroll.",
+    "ar": "سماء غائمة هادئة أعلى الرئيسية تتلاشى مع التمرير."
   }
 }

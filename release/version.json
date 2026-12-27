@@ -1,12 +1,12 @@
 {
-  "build": 112,
-  "version": "1.7",
+  "build": 113,
+  "version": "1.8",
   "app": 1,
-  "size": 5263915,
-  "sha256": "3e75a3901cfc9b3eaf33129f96b92f08a640792e7f905485f732e9d274496a1e",
-  "source": "d599267656fa9b1e43cd112f3f32d9ceeecf032d3b0254b3e3f91e1cbb75ff94",
+  "size": 5265069,
+  "sha256": "d49313a8fafa37e75db8df1facae7c7aabfd0f35cc244d67bb698ff54ec6c2b9",
+  "source": "88c6fba8db5e0492815796865b23be2f400d05dac85db76d1ba38ba287931b9f",
   "notes": {
-    "en": "Best hotel deals, featured hotels by city and top destinations on home. Smaller avatar and a simpler search form.",
-    "ar": "أفضل عروض الفنادق وفنادق مميزة حسب المدينة وأبرز الوجهات في الرئيسية، مع صورة حساب أصغر ونموذج بحث أبسط."
+    "en": "A soft cloudy sky at the top of home that fades as you scroll.",
+    "ar": "سماء غائمة هادئة أعلى الرئيسية تتلاشى مع التمرير."
   }
 }
