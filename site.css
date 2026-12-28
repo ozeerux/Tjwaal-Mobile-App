@@ -82,3 +82,4 @@ header:not(.on):not(.op){background:#0000}
 .mo,.edb{display:none}@media(max-width:1060px){header.op .mo{display:block}}@media(max-width:900px){.q:not(.ed) .find{display:none}.q:not(.ed) .edb{display:inline-flex;margin-top:16px}.step i{width:14px}.step{font-size:14px;gap:7px}}
 .of>div{align-content:center}
 .of>img{height:210px}
+@media(min-width:901px) and (max-width:1200px){.find form.f5{grid-template-columns:repeat(3,minmax(0,1fr))}.find:not(.in) form:not(.f5),.find form:not(.f5){grid-template-columns:1.2fr 1fr 1fr 1fr auto}.find form .btn{padding:0 20px}}
