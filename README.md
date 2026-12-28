@@ -57,4 +57,4 @@ Taji appears only in the Tjwaal theme. `mascot/cut.py` cuts the poses from `shee
 
 ## Landing page
 
-`web/` holds the Tjwaal website: open `web/index.html`. `web/sync.py` copies the logo, fonts, photos, icons, sample hotels and Taji from the app, and `web/test.py` clicks through it in both languages.
+`web/` holds the Tjwaal website: open `web/index.html`. `web/sync.py` copies the logo, fonts, photos, icons, sample hotels and Taji from the app, and `web/test.py` clicks through it in both languages. `sh tools/publish_web.sh` publishes it to GitHub Pages at https://ozeerux.github.io/Tjwaal-Mobile-App/.
