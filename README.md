@@ -1,0 +1,10 @@
+# Tjwaal website
+
+Landing page for Tjwaal, in English and Arabic. Design prototype: prices, ratings and availability are samples.
+
+- Live: https://ozeerux.github.io/Tjwaal-Mobile-App/
+- Pages: home, hotels, hotel, flights, packages, package, cruises, visa, offers, checkout, confirmed, trips, wishlist, signin, account, help.
+- Run it with `python3 -m http.server` and open http://localhost:8000. There is no build step.
+- `core.js` holds the header, footer, search card, language and Taji. `stays.js`, `flights.js`, `book.js` and `more.js` draw the pages; `home.js` runs the home page; `site.css` is the design system. `make_pages.py` rewrites the page shells.
+- Bookings, sign-in and wishlist stay in the browser. Nothing is sent or charged.
+- `python3 test.py` books a hotel, a flight, a package, a cruise and a visa in both languages (needs Playwright and Chrome).

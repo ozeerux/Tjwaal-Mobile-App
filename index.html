@@ -3,44 +3,20 @@
 <head>
 <meta charset="utf-8">
 <title>Tjwaal travel website</title>
-<meta name="claude:search" content="Landing page for the Tjwaal travel booking app, in English and Arabic. A sky hero with a route the mascot Taji flies between cities, a hotel and flight search form, hotel deals, filterable stays, destinations, packages, cruises, visas and app screens. Indigo and teal travel website, prototype with sample prices.">
+<meta name="description" content="Landing page for the Tjwaal travel booking app, in English and Arabic. A sky hero with a route the mascot Taji flies between cities, a hotel and flight search form, hotel deals, filterable stays, destinations, packages, cruises, visas and app screens. Indigo and teal travel website, prototype with sample prices.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Tjwaal: explore the world at lower prices">
 <meta property="og:description" content="Hotels, flights, packages, cruises and visas in one place, in Arabic and English.">
 <link rel="icon" href="assets/logo.svg">
 <link rel="stylesheet" href="assets/taji.css">
-<style>
-/* Same tokens as the app's Tjwaal theme: indigo leads, teal acts, mint supports */
-@font-face{font-family:Tj;font-weight:100 900;font-display:swap;src:url(assets/figtree.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}
-@font-face{font-family:Tj;font-weight:100 900;font-display:swap;src:url(assets/arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
-:root{color-scheme:light;--ind:#2F3D8C;--deep:#1E2863;--teal:#00827E;--teald:#00635F;--mint:#D5F0EE;--mint1:#E4F5F3;--ink:#1c2036;--mut:#5b6078;--line:#e4e6ee;--ez:cubic-bezier(.2,.8,.2,1)}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.55 Tj,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-[lang=ar] body{line-height:1.7}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:balance}h2{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.02em;color:var(--deep)}h3{font-size:19px}[lang=ar] :is(h1,h2,h3){letter-spacing:0;line-height:1.35;font-weight:500}
-.w{width:min(1240px,100% - 40px);margin-inline:auto}.mut{color:var(--mut)}.sec{padding-block:clamp(56px,7vw,104px) 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--teal);color:#fff;font-weight:600;transition:background-color .2s,transform .2s var(--ez)}.btn:hover{background:var(--teald)}.btn:active{transform:scale(.98)}
-:focus-visible{outline:3px solid #7cc9c5;outline-offset:3px;border-radius:8px}[hidden]{display:none!important}
-.riy{height:.78em;width:auto;display:inline-block;vertical-align:-.04em;margin-inline-end:.18em}.pr{white-space:nowrap;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}s.pr{text-decoration:none;position:relative;color:var(--mut);font-size:.86em}s.pr::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.4px;background:currentColor;transform:rotate(-9deg)}
-.hd{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}.hd p{margin-top:8px;color:var(--mut);max-width:56ch}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
+<link rel="stylesheet" href="site.css">
 
-<style>
-header{position:sticky;top:0;z-index:50;background:#fffffff2;border-bottom:1px solid #0000;transition:border-color .2s}header.on{border-color:var(--line)}
-header .w{display:flex;align-items:center;gap:32px;height:76px}header img{height:44px;width:auto}nav{display:flex;gap:4px;margin-inline-end:auto}nav a{padding:10px 14px;border-radius:12px;font-weight:500;transition:background-color .2s}nav a:hover{background:var(--mint1)}
-.lang{min-height:44px;padding:0 14px;border-radius:12px;font-weight:500}.lang:hover{background:var(--mint1)}header .btn{min-height:44px;padding:0 18px;background:var(--ind)}header .btn:hover{background:var(--deep)}
-@media(max-width:900px){nav{display:none}header .w{gap:8px;height:68px}header img{height:38px}header .w>a:first-child{margin-inline-end:auto}}
-</style>
-<header><div class="w">
-<a href="#top" aria-label="Tjwaal"><img src="assets/logo.svg" alt="Tjwaal" width="94" height="44"></a>
-<nav aria-label="Main"><a href="#deals" data-ar="العروض">Deals</a><a href="#stays" data-ar="الفنادق">Hotels</a><a href="#places" data-ar="الوجهات">Destinations</a><a href="#trips" data-ar="الباقات والكروز">Packages and cruises</a><a href="#help" data-ar="المساعدة">Help</a></nav>
-<button class="lang" id="lang" lang="ar">العربية</button>
-<a class="btn" href="#app" data-ar="حمّل التطبيق">Get the app</a>
-</div></header>
+</head>
+<body data-page="home">
+
+
+<header></header>
 
 <main id="top">
 <style>
@@ -53,11 +29,6 @@ h1{font-size:clamp(40px,5.2vw,68px);letter-spacing:-.035em;color:var(--deep);lin
 .stop{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:8px;z-index:1}.stop i{display:block;width:clamp(58px,8.2vw,112px);aspect-ratio:1;border-radius:50%;border:4px solid #fff;background-size:cover;background-position:center;box-shadow:0 10px 26px -10px #1e286366;transition:transform .5s var(--ez)}.stop[aria-pressed=true] i{transform:scale(1.13)}
 .stop>span{padding:5px 12px;border-radius:99px;background:#fff;font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;box-shadow:0 4px 14px -6px #1e286355;transition:background-color .3s,color .3s}.stop[aria-pressed=true]>span{background:var(--ind);color:#fff}.stop small{display:none;font-size:13px}.stop[aria-pressed=true] small{display:inline;margin-inline-start:6px;opacity:.9}
 #fly{position:absolute;left:0;top:0;z-index:3;pointer-events:none;will-change:transform}#fly>span{position:absolute;transform:translate(-50%,-50%)}#fly .t-fly{transform:none!important}
-/* search card, as in the app */
-.find{position:relative;z-index:4;background:#fff;border-radius:28px;box-shadow:0 24px 60px -28px #1e28634d,0 0 0 1px #1e28630d;padding:8px 28px 28px}
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin-inline:-8px}.tabs button{flex:none;position:relative;display:flex;align-items:center;gap:10px;padding:12px 16px 14px;font-weight:500;color:var(--mut);white-space:nowrap}.tabs img{flex:none;height:38px;width:44px;object-fit:contain;transition:transform .35s var(--ez)}.tabs button:hover img{transform:translateY(-3px)}.tabs [aria-selected=true]{color:var(--ind)}.tabs [aria-selected=true]::after{content:"";position:absolute;inset:auto 14px -1px;height:3px;border-radius:3px;background:var(--ind)}
-form{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.1fr auto;gap:12px;padding-top:22px;align-items:end}.fd{display:grid;border:1px solid #cfd3e0;border-radius:14px;padding:9px 14px 7px;transition:border-color .2s;background:#fff}.fd:hover,.fd:focus-within{border-color:var(--ind)}.fd span{font-size:13px;color:var(--mut)}.fd :is(select,input){border:0;background:none;padding:0;min-height:28px;width:100%;font-size:17px;font-weight:500;outline:0;appearance:none}.fd:focus-within{box-shadow:0 0 0 2px var(--ind)}
-form .btn{min-height:66px;padding:0 28px}
 @media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr);padding-block:20px 28px;gap:36px}.stage{margin-inline:6px}form{grid-template-columns:repeat(2,minmax(0,1fr))}form>:is(:first-child,:nth-child(4),.btn){grid-column:1/-1}.find{padding-inline:18px;border-radius:24px}.tabs button{padding-inline:12px}.stop>span{font-size:13px;padding:4px 10px}}
 @media(max-width:480px){.stop small{display:none!important}.stage{aspect-ratio:700/520}}
 </style>
@@ -69,16 +40,7 @@ form .btn{min-height:66px;padding:0 28px}
 <p data-ar="فنادق ورحلات طيران وباقات وكروز وتأشيرات في مكان واحد، بالعربية والإنجليزية.">Hotels, flights, packages, cruises and visas in one place, in Arabic and English.</p></div>
 <div class="stage" id="stage" dir="ltr"><svg viewBox="0 0 700 430" preserveAspectRatio="none" aria-hidden="true"><path id="arc" d="M80 330C170 120 255 120 330 215S500 370 620 120" stroke="#fff" stroke-width="3" stroke-dasharray="1 11"/><path id="done" d="M80 330C170 120 255 120 330 215S500 370 620 120" stroke="#00827E" stroke-width="3" pathLength="1" stroke-dasharray="0 1"/></svg><div id="stops"></div><div id="fly" aria-hidden="true"></div></div>
 </div>
-<div class="find">
-<div class="tabs" role="tablist" aria-label="Search" id="tabs">
-<button role="tab" data-t="hotel"><img src="assets/i-hotel.webp" alt=""><span data-ar="الفنادق">Hotels</span></button><button role="tab" data-t="flight"><img src="assets/i-flight.webp" alt=""><span data-ar="الطيران">Flights</span></button><button role="tab" data-t="package"><img src="assets/i-package.webp" alt=""><span data-ar="الباقات">Packages</span></button><button role="tab" data-t="cruise"><img src="assets/i-cruise.webp" alt=""><span data-ar="كروز">Cruises</span></button><button role="tab" data-t="visa"><img src="assets/i-visa.webp" alt=""><span data-ar="التأشيرة">Visa</span></button>
-</div>
-<form id="f-hotel"><label class="fd"><span data-ar="الوجهة">Destination</span><select id="h-city" class="cities"></select></label><label class="fd"><span data-ar="الوصول">Check-in</span><input type="date" id="h-in"></label><label class="fd"><span data-ar="المغادرة">Check-out</span><input type="date" id="h-out"></label><label class="fd"><span data-ar="الضيوف والغرف">Guests and rooms</span><select id="h-g"><option value="1" data-ar="ضيف واحد، غرفة واحدة">1 guest, 1 room</option><option value="2" selected data-ar="ضيفان، غرفة واحدة">2 guests, 1 room</option><option value="3" data-ar="3 ضيوف، غرفة واحدة">3 guests, 1 room</option><option value="4" data-ar="4 ضيوف، غرفتان">4 guests, 2 rooms</option></select></label><button class="btn" data-ar="ابحث عن فنادق">Search hotels</button></form>
-<form id="f-flight" hidden><label class="fd"><span data-ar="من">From</span><select id="l-from" class="cities" data-v="riyadh"></select></label><label class="fd"><span data-ar="إلى">To</span><select id="l-to" class="cities" data-v="dubai"></select></label><label class="fd"><span data-ar="المغادرة">Leave</span><input type="date" id="l-d"></label><label class="fd"><span data-ar="المسافرون">Travellers</span><select id="l-n"><option value="1" data-ar="مسافر واحد">1 traveller</option><option value="2" selected data-ar="مسافران">2 travellers</option><option value="3" data-ar="3 مسافرين">3 travellers</option><option value="4" data-ar="4 مسافرين">4 travellers</option></select></label><button class="btn" data-ar="ابحث عن رحلات">Search flights</button></form>
-<form id="f-package" hidden><label class="fd"><span data-ar="الوجهة">Destination</span><select id="p-city" class="cities" data-v="dubai"></select></label><label class="fd"><span data-ar="المغادرة">Leave</span><input type="date" id="p-d"></label><label class="fd"><span data-ar="الليالي">Nights</span><select id="p-n"><option data-ar="3 ليالٍ">3 nights</option><option selected data-ar="4 ليالٍ">4 nights</option><option data-ar="7 ليالٍ">7 nights</option></select></label><label class="fd"><span data-ar="الأشخاص">People</span><select id="p-p"><option data-ar="شخصان">2 people</option><option data-ar="3 أشخاص">3 people</option><option data-ar="4 أشخاص">4 people</option></select></label><button class="btn" data-ar="ابحث عن باقات">Search packages</button></form>
-<form id="f-cruise" hidden><label class="fd"><span data-ar="المنطقة">Region</span><select id="c-r"><option data-ar="البحر الأحمر">Red Sea</option><option data-ar="الخليج العربي">Arabian Gulf</option><option data-ar="البحر المتوسط">Mediterranean</option></select></label><label class="fd"><span data-ar="المغادرة">Leave</span><input type="date" id="c-d"></label><label class="fd"><span data-ar="الليالي">Nights</span><select id="c-n"><option data-ar="3 ليالٍ">3 nights</option><option data-ar="5 ليالٍ">5 nights</option><option data-ar="7 ليالٍ">7 nights</option></select></label><label class="fd"><span data-ar="المسافرون">Travellers</span><select id="c-p"><option data-ar="مسافران">2 travellers</option><option data-ar="3 مسافرين">3 travellers</option></select></label><button class="btn" data-ar="ابحث عن كروز">Search cruises</button></form>
-<form id="f-visa" hidden><label class="fd"><span data-ar="السفر إلى">Travelling to</span><select id="v-c"><option data-ar="المملكة المتحدة">United Kingdom</option><option data-ar="تركيا">Türkiye</option><option data-ar="مصر">Egypt</option></select></label><label class="fd"><span data-ar="الجنسية">Nationality</span><select id="v-n"><option data-ar="سعودي">Saudi</option><option data-ar="باكستاني">Pakistani</option><option data-ar="هندي">Indian</option><option data-ar="مصري">Egyptian</option></select></label><label class="fd"><span data-ar="المغادرة">Leave</span><input type="date" id="v-d"></label><label class="fd"><span data-ar="المسافرون">Travellers</span><select id="v-p"><option data-ar="مسافر واحد">1 traveller</option><option data-ar="مسافران">2 travellers</option><option data-ar="3 مسافرين">3 travellers</option></select></label><button class="btn" data-ar="اعرف المتطلبات">See what you need</button></form>
-</div>
+<div class="find" data-tab="hotel"></div>
 </div></section>
 
 <style>
@@ -112,9 +74,9 @@ form .btn{min-height:66px;padding:0 28px}
 @media(max-width:900px){#tr{grid-template-columns:minmax(0,1fr)}.pn{padding:26px;min-height:300px}.p1{min-height:350px}.pn p{max-width:none}.pn .tj5,.p3 .tj5{inset-inline-end:16px;bottom:12px}.p3{min-height:400px}.docs{max-width:none}.p2>img{width:170px;inset-inline-end:20px}}
 </style>
 <section class="sec" id="trips"><div class="w"><div class="hd"><h2 data-ar="الرحلة كاملة، لا الفندق فقط">The whole trip, not just the room</h2></div><div id="tr">
-<article class="pn p1"><h3 data-ar="الباقات">Packages</h3><p data-ar="الطيران والفندق والتنقلات بسعر واحد. دبي مع الأطفال، 4 ليالٍ.">Flight, hotel and transfers for one price. Dubai with the kids, 4 nights.</p><p><span data-ar="من">From</span> <b class="pr" data-p="3890"></b> <span data-ar="للشخص">a person</span></p><button class="go" data-t="package"><span data-ar="ابحث عن باقات">Search packages</span><svg class="dirx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><span data-tj="pack" data-h="250"></span></article>
-<article class="pn p2"><h3 data-ar="كروز">Cruises</h3><p data-ar="من جدة عبر البحر الأحمر. الوجبات والمقصورة ضمن السعر.">From Jeddah across the Red Sea, with meals and your cabin in the price.</p><p><span data-ar="3 ليالٍ من">3 nights from</span> <b class="pr" data-p="2190"></b></p><button class="go" data-t="cruise"><span data-ar="ابحث عن كروز">Search cruises</span><svg class="dirx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><img src="assets/i-cruise.webp" alt="" loading="lazy"></article>
-<article class="pn p3"><h3 data-ar="التأشيرات">Visas</h3><p data-ar="اعرف المستندات المطلوبة قبل أن تحجز، ثم ابدأ طلبك.">See which documents you need before you book, then start your request.</p><ul class="docs"><li data-ar="جواز السفر">Passport</li><li data-ar="صورة شخصية">Photo</li><li data-ar="حجز الطيران">Flight booking</li><li data-ar="حجز الفندق">Hotel booking</li></ul><button class="go" data-t="visa"><span data-ar="اعرف المتطلبات">See what you need</span><svg class="dirx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><span data-tj="visa" data-h="216"></span></article>
+<article class="pn p1"><h3 data-ar="الباقات">Packages</h3><p data-ar="الطيران والفندق والتنقلات بسعر واحد. دبي مع الأطفال، 4 ليالٍ.">Flight, hotel and transfers for one price. Dubai with the kids, 4 nights.</p><p><span data-ar="من">From</span> <b class="pr" data-p="3890"></b> <span data-ar="للشخص">a person</span></p><a class="go" href="packages.html"><span data-ar="ابحث عن باقات">Search packages</span><svg class="dirx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><span data-tj="pack" data-h="250"></span></article>
+<article class="pn p2"><h3 data-ar="كروز">Cruises</h3><p data-ar="من جدة عبر البحر الأحمر. الوجبات والمقصورة ضمن السعر.">From Jeddah across the Red Sea, with meals and your cabin in the price.</p><p><span data-ar="3 ليالٍ من">3 nights from</span> <b class="pr" data-p="2190"></b></p><a class="go" href="cruises.html"><span data-ar="ابحث عن كروز">Search cruises</span><svg class="dirx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><img src="assets/i-cruise.webp" alt="" loading="lazy"></article>
+<article class="pn p3"><h3 data-ar="التأشيرات">Visas</h3><p data-ar="اعرف المستندات المطلوبة قبل أن تحجز، ثم ابدأ طلبك.">See which documents you need before you book, then start your request.</p><ul class="docs"><li data-ar="جواز السفر">Passport</li><li data-ar="صورة شخصية">Photo</li><li data-ar="حجز الطيران">Flight booking</li><li data-ar="حجز الفندق">Hotel booking</li></ul><a class="go" href="visa.html"><span data-ar="اعرف المتطلبات">See what you need</span><svg class="dirx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><span data-tj="visa" data-h="216"></span></article>
 </div></div></section>
 
 <style>
@@ -136,17 +98,12 @@ dl{margin:32px 0;display:grid;gap:20px}dt{font-weight:600;font-size:18px}dd{marg
 
 <style>
 #help .w{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;padding-block:clamp(48px,6vw,80px)}#help p{margin-top:10px;color:var(--mut);max-width:50ch}.tel{font-size:clamp(28px,3.4vw,44px);font-weight:600;color:var(--teal);letter-spacing:-.01em;direction:ltr;white-space:nowrap}.tel:hover{color:var(--teald)}
-footer{background:var(--deep);color:#dfe4fb;padding-block:56px 36px}footer .a{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:start}footer .a>img{height:76px;width:auto;margin-inline-end:auto}footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}footer li a{display:block;padding:6px 0}footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}footer .z{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:44px;padding-top:24px;border-top:1px solid #ffffff26;font-size:14px}.pay{display:flex;gap:8px;direction:ltr}.pay span{background:#fff;border-radius:8px;width:56px;height:36px;display:grid;place-items:center}.pay img{max-width:38px;max-height:20px}
-@media(max-width:700px){#help .w{grid-template-columns:minmax(0,1fr);gap:18px}footer .a>img{margin-inline-end:calc(100% - 170px)}}
-#toast{position:fixed;inset:auto 0 28px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--deep);color:#fff;border-radius:16px;padding:14px 20px;z-index:60;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .35s var(--ez)}#toast.on{opacity:1;transform:none}
 </style>
 <section id="help"><div class="w"><div><h2 data-ar="تحتاج مساعدة؟">Need a hand?</h2><p data-ar="اتصل بفريقنا لحجز جديد أو لتعديل حجز قائم.">Call our team about a new booking or to change one you already have.</p></div><a class="tel" href="tel:920033655">9200 33655</a></div></section>
 </main>
-<footer><div class="w"><div class="a"><img src="assets/logo-white.svg" alt="Tjwaal"><ul><li><a href="#stays" data-ar="الفنادق">Hotels</a></li><li><a href="#deals" data-ar="العروض">Deals</a></li><li><a href="#places" data-ar="الوجهات">Destinations</a></li></ul><ul><li><a href="#trips" data-ar="الباقات">Packages</a></li><li><a href="#trips" data-ar="كروز">Cruises</a></li><li><a href="#trips" data-ar="التأشيرات">Visas</a></li></ul><ul><li><a href="https://tjwaal.com/en/about" data-ar="عن تجوال">About Tjwaal</a></li><li><a href="https://tjwaal.com/en/terms" data-ar="الشروط">Terms</a></li><li><a href="https://tjwaal.com/en/privacy" data-ar="الخصوصية">Privacy</a></li></ul></div>
-<div class="z"><span data-ar="نموذج أولي للتصميم. الأسعار والتقييمات والتوفر أمثلة.">Design prototype. Prices, ratings and availability are samples.</span><div class="pay"><span><img src="assets/p-mada.webp" alt="mada"></span><span><img src="assets/p-visa.webp" alt="Visa"></span><span><img src="assets/p-master.webp" alt="Mastercard"></span><span><img src="assets/p-applepay.webp" alt="Apple Pay"></span></div></div></div></footer>
-<div id="toast" role="status"></div>
+<footer></footer>
 
 <script src="assets/data.js"></script>
-<script src="site.js"></script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,select').forEach(e=>was[e.id]=v(e)));let n=0;addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a)e.value=b})})</script>
+<script src="core.js"></script>
+<script src="home.js"></script>
 </body></html>
