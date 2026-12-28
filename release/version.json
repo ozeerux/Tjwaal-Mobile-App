@@ -1,12 +1,12 @@
 {
-  "build": 122,
-  "version": "2.2",
+  "build": 124,
+  "version": "2.3",
   "app": 1,
-  "size": 5708760,
-  "sha256": "f8dafa69ce2320d7664405576866cc89f56bc1fab3c17cccf69a68c14ad3856e",
-  "source": "857a251574e8d3d65f07cb885501daa50f63924dc34ae8e72a96265e710be2b8",
+  "size": 5718168,
+  "sha256": "1ceb8e0ec7eac4f51f50623f3ccdd11194eab18b55adb2137e61e2a140ccff83",
+  "source": "8051f252363c2025e27fb89e47f6c8e12d4f8a2abce4f946ede74aabacef8b69",
   "notes": {
-    "en": "Meet Taji. In the Tjwaal theme he flies along while you search and celebrates when you book.",
-    "ar": "تعرّف على تاجي. في مظهر تجوال يطير معك أثناء البحث ويحتفل معك عند الحجز."
+    "en": "More Taji in the Tjwaal theme: opening screen, home, bookings, notifications and more. He now turns his head too.",
+    "ar": "المزيد من تاجي في مظهر تجوال: شاشة البداية والرئيسية والحجوزات والإشعارات وغيرها. والآن يلتفت برأسه أيضًا."
   }
 }

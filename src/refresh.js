@@ -12,9 +12,9 @@ function draw(dt){const {c,w,h,o,pull,s}=P,H=o+pull;P.b.style.transform=pull>.2?
  c.save();c.beginPath();c.rect(0,0,w,H);c.clip();const G=c.createLinearGradient(0,0,0,H);if(s.n==='home'){G.addColorStop(0,'rgba(146,194,240,.72)');G.addColorStop(.6,'rgba(170,208,244,.34)');G.addColorStop(1,'rgba(190,220,248,0)')}else{G.addColorStop(0,'#BBDAF7');G.addColorStop(1,'#E8F3FE')}c.globalAlpha=clamp(pull/40,0,1);c.fillStyle=G;c.fillRect(0,0,w,H);c.globalAlpha=1;
  const speed=P.m==='fly'?260*Math.sin(Math.PI*clamp(P.u,0,1))+40:16;for(const q of P.cl){q.x-=speed*q.k*dt;if(q.x<-50)q.x=w+50;cloud(c,q.x,o*.55+(pull+o*.3)*q.y,q.k)}
  /* contrails, one per engine */
- for(const p of P.tr)p.a+=dt;P.tr=P.tr.filter(p=>p.a<.95);c.lineCap='round';for(const off of[-6,9])for(let i=1;i<P.tr.length;i++){const a=P.tr[i-1],b=P.tr[i],l=1-b.a/.95;c.strokeStyle=`rgba(255,255,255,${l*.95})`;c.lineWidth=2.5+b.a*9;c.beginPath();c.moveTo(a.x,a.y+off+a.a*5);c.lineTo(b.x,b.y+off+b.a*5);c.stroke()}
+ for(const p of P.tr)p.a+=dt;P.tr=P.tr.filter(p=>p.a<.95);c.lineCap='round';if(!S.th==='tjwaal')for(const off of[-6,9])for(let i=1;i<P.tr.length;i++){const a=P.tr[i-1],b=P.tr[i],l=1-b.a/.95;c.strokeStyle=`rgba(255,255,255,${l*.95})`;c.lineWidth=2.5+b.a*9;c.beginPath();c.moveTo(a.x,a.y+off+a.a*5);c.lineTo(b.x,b.y+off+b.a*5);c.stroke()}
  /* plane */
- if(PI.complete){c.save();c.translate(P.x,P.y);c.rotate(P.r);c.drawImage(PI,clamp(Math.round(P.f),0,FN-1)*FW,0,FW,FH,-PW/2,-PHh/2,PW,PHh);c.restore()}
+ if(S.th==='tjwaal'){c.save();c.translate(P.x,P.y);c.rotate(P.r*.6);tjcan(c,82,RM?0:performance.now());c.restore()}else if(PI.complete){c.save();c.translate(P.x,P.y);c.rotate(P.r);c.drawImage(PI,clamp(Math.round(P.f),0,FN-1)*FW,0,FW,FH,-PW/2,-PHh/2,PW,PHh);c.restore()}
  /* the page edge */
  if(s.n==='home'){c.restore();return}/* home has one continuous sky, so no edge */
  c.fillStyle=P.bg;c.beginPath();c.moveTo(0,H+1);const st=clamp(pull/TH,0,1.3);for(let x=0;x<=w;x+=4){let y;if(P.m==='drag')y=13*st*(1-g(x,P.fx,w*.3));else{const k=x-P.x,wk=clamp((P.x+40)/80,0,1)*P.wob;y=wk*(20*g(k,-34,k<-34?44:34)+(k<-34?8*Math.exp((k+34)/90)*(1-Math.exp((k+34)/26))*(1+Math.sin((k+34)/13)):0))+13*P.sag*(1-g(x,P.fx,w*.3))}c.lineTo(x,H-Math.max(0,y))}c.lineTo(w,H+1);c.fill();c.restore()}
