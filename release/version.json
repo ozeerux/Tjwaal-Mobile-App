@@ -1,12 +1,12 @@
 {
-  "build": 124,
-  "version": "2.3",
+  "build": 125,
+  "version": "2.4",
   "app": 1,
-  "size": 5718168,
-  "sha256": "1ceb8e0ec7eac4f51f50623f3ccdd11194eab18b55adb2137e61e2a140ccff83",
-  "source": "8051f252363c2025e27fb89e47f6c8e12d4f8a2abce4f946ede74aabacef8b69",
+  "size": 5735173,
+  "sha256": "c0d03382714f6632065c427ed3badc8d038e8d30864f8707801362945bbf7af4",
+  "source": "d5ddbbc1f386df87d83bd8ac8364548d677fb48d27d5d637bbc20d63b5a11176",
   "notes": {
-    "en": "More Taji in the Tjwaal theme: opening screen, home, bookings, notifications and more. He now turns his head too.",
-    "ar": "المزيد من تاجي في مظهر تجوال: شاشة البداية والرئيسية والحجوزات والإشعارات وغيرها. والآن يلتفت برأسه أيضًا."
+    "en": "New: Ask. Type what you need, like “hotels in Jeddah with a pool under 800”, and get hotels, flights or a whole trip.",
+    "ar": "جديد: اسأل. اكتب ما تحتاجه، مثل «فنادق في جدة مع مسبح بأقل من 800»، واحصل على فنادق أو رحلات أو سفرة كاملة."
   }
 }

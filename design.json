@@ -1,7 +1,7 @@
 {
-  "version": "2.3",
+  "version": "2.4",
   "notes": {
-    "en": "More Taji in the Tjwaal theme: opening screen, home, bookings, notifications and more. He now turns his head too.",
-    "ar": "المزيد من تاجي في مظهر تجوال: شاشة البداية والرئيسية والحجوزات والإشعارات وغيرها. والآن يلتفت برأسه أيضًا."
+    "en": "New: Ask. Type what you need, like “hotels in Jeddah with a pool under 800”, and get hotels, flights or a whole trip.",
+    "ar": "جديد: اسأل. اكتب ما تحتاجه، مثل «فنادق في جدة مع مسبح بأقل من 800»، واحصل على فنادق أو رحلات أو سفرة كاملة."
   }
 }

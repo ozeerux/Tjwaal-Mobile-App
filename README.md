@@ -55,6 +55,10 @@ The signing key is not in this repo. Android accepts a new APK over the installe
 
 Taji appears only in the Tjwaal theme. `mascot/cut.py` cuts the poses from `sheet.jpg`, `mascot/rig.py` splits the wings into layers and writes `taji.json`, and `src/taji.js` draws and places him. Movement is in `src/v4.css`.
 
+## Ask, the assistant
+
+`src/ask.js` reads a message in English or Arabic with rules, on the phone, and answers with the app's own hotels, flights, bookings and offers. There is no AI service behind it yet. For production, replace `askRead()` with a language model on a server that returns the same fields; keep keys off the phone. It never books, pays or cancels.
+
 ## Website
 
 The Tjwaal website is separate from the app: its code is on the `gh-pages` branch and it is live at https://ozeerux.github.io/Tjwaal-Mobile-App/.
