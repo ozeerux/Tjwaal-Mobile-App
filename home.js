@@ -13,7 +13,7 @@ function goto(i){cancelAnimationFrame(raf);const a=pos,b=STOP[i][3],T=700+Math.a
  const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/T),z=k<.5?2*k*k:1-(-2*k+2)**2/2;pos=a+(b-a)*z;put();k<1?raf=requestAnimationFrame(f):end()};raf=requestAnimationFrame(f)}
 let vis=true;const seen=new IntersectionObserver(e=>vis=e[0].isIntersecting);seen.observe(stage);let dir=1;
 setInterval(()=>{if(!auto||!vis||document.hidden||RM.matches)return;if(cur+dir>3||cur+dir<0)dir=-dir;goto(cur+dir)},4200);
-$('#stops').onclick=e=>{const b=e.target.closest('.stop');if(!b)return;auto=false;goto(+b.dataset.i);if(ftab!=='hotels')A.ftab('hotels');$('#h-city').value=STOP[b.dataset.i][0]};
+$('#stops').onclick=e=>{const b=e.target.closest('.stop');if(!b)return;auto=false;goto(+b.dataset.i);if(ftab!=='hotels')A.ftab('hotels');$('#h-city').value=STOP[b.dataset.i][0];faces()};
 const size=new ResizeObserver(put);size.observe(stage);
 
 /* deals */
