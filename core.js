@@ -15,6 +15,9 @@ const pad=n=>String(n).padStart(2,'0'),isoD=d=>`${d.getFullYear()}-${pad(d.getMo
 const day=(s,o={weekday:'short',day:'numeric',month:'short'})=>new Intl.DateTimeFormat(ar?'ar-EG-u-nu-latn':'en-GB',o).format(D(s)),diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
 const qd=(k,n)=>/^\d{4}-\d\d-\d\d$/.test(Q.get(k)||'')&&!isNaN(D(Q.get(k)))&&Q.get(k)>=iso(0)?Q.get(k):iso(n),qk=(k,o,d)=>Object.hasOwn(o,Q.get(k)||'')?Q.get(k):d,qn=(k,d,m)=>Math.min(m,Math.max(1,parseInt(Q.get(k))||d));
 const CITY={makkah:['Makkah','مكة المكرمة','makkah'],madinah:['Madinah','المدينة المنورة','madinah'],jeddah:['Jeddah','جدة','hiltonjed'],riyadh:['Riyadh','الرياض','voco'],dubai:['Dubai','دبي','atlantis'],doha:['Doha','الدوحة','raffles'],cairo:['Cairo','القاهرة','fairmont'],manama:['Manama','المنامة','ritzbh']};
+const foto=n=>n.startsWith('http')?n:`assets/${n}.webp`;
+/* a hotel photo that can't load falls back to a room photo in assets/ */
+addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&/^http/.test(t.getAttribute('src'))&&!t.dataset.tile){t.src=`assets/in${1+t.src.length*7%8}.webp`}},true);
 const cn=c=>CITY[c][ar?1:0],an=c=>AIR[c][ar?1:0],low=c=>Math.min(...HOTELS.filter(h=>h.city===c).map(h=>h.base)),hotel=i=>HOTELS.find(h=>h.id===i);
 const url=(p,o={})=>p+'.html'+(Object.keys(o).length?'?'+new URLSearchParams(o):'');
 

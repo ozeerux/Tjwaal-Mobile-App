@@ -20,13 +20,16 @@ const size=new ResizeObserver(put);size.observe(stage);
 const DEALS=[['dubai',30,'Dubai','دبي','dubai'],['doha',40,'Doha','الدوحة','doha'],['bahrain',35,'Bahrain','البحرين','manama'],['cairo',20,'Cairo','القاهرة','cairo'],['istanbul',40,'Istanbul','إسطنبول'],['london',25,'London','لندن'],['sharm',20,'Sharm El Sheikh','شرم الشيخ'],['egypt',20,'Egypt','مصر','cairo']];
 const deals=()=>$('#rail').innerHTML=DEALS.map((d,i)=>`<button data-i="${i}"><img src="assets/deal${d[0]}.webp" alt="${L(`Up to ${d[1]}% off ${d[2]} hotels`,`خصم حتى ${d[1]}% على فنادق ${d[3]}`)}" ${i>2?'loading="lazy"':''}></button>`).join('');
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=DEALS[b.dataset.i];d[4]?location.href=url('hotels',{city:d[4]}):toast(L(`${d[2]} hotels aren’t in this prototype yet.`,`فنادق ${d[3]} غير متوفرة في هذا النموذج بعد.`))};
+/* Taji looks over the deal card under the pointer (or with keyboard focus), and only there */
+{const pk=$('.pk'),rail=$('#rail');let on=null,t;const show=b=>{if(b===on)return;const had=on;on=b;pk.classList.remove('on');clearTimeout(t);if(b)t=setTimeout(()=>{const r=b.getBoundingClientRect(),w=pk.offsetWidth,x=r.left+r.width*(ar?.24:.76)-w/2;pk.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';pk.classList.add('on')},had?170:40)};
+rail.addEventListener('pointerover',e=>e.pointerType==='mouse'&&show(e.target.closest('button')));rail.addEventListener('pointerleave',()=>show(null));rail.addEventListener('focusin',e=>e.target.matches(':focus-visible')&&show(e.target.closest('button')));rail.addEventListener('focusout',()=>show(null));rail.addEventListener('scroll',()=>show(null),{passive:true})}
 $('.ar').onclick=e=>{const b=e.target.closest('button');if(b)$('#rail').scrollBy({left:b.dataset.d*520*(ar?-1:1),behavior:RM.matches?'auto':'smooth'})};
 
 /* featured stays */
 let city='all';const TOP=['raffles','sofitel','atlantis','shangri','fairmont','conradmak','fourseasons','ritzbh'];
 const chips=()=>$('#chips').innerHTML=['all',...Object.keys(CITY)].map(c=>`<button data-c="${c}" aria-pressed="${c===city}">${c==='all'?L('Featured','مميزة'):cn(c)}</button>`).join('');
 const cards=()=>{const r=city==='all'?TOP.map(hotel):HOTELS.filter(h=>h.city===city).sort((a,b)=>b.score-a.score);$('#sth').textContent=city==='all'?L('Featured hotels','فنادق مميزة'):L(`Hotels in ${cn(city)}`,`فنادق ${cn(city)}`);$('#stp').textContent=L('Priced per night. Tap a heart to keep one for later.','السعر لليلة الواحدة. اضغط القلب لحفظ فندق لوقت لاحق.');
- $('#cards').innerHTML=r.map(h=>`<article class="ho"><a href="${url('hotel',{id:h.id})}"><div class="im"><img src="assets/${h.imgs[0]}.webp" alt="" loading="lazy"></div><h3>${N(h)}</h3><div class="r"><p>${ar?h.aar:h.aen}</p><p><span aria-hidden="true">★</span> ${(h.score/2).toFixed(1)}</p></div><p class="pz" style="color:inherit">${price(h.was,'s')} ${price(h.base)} <small>${L('a night','لليلة')}</small></p></a>${heart(h)}</article>`).join('')};
+ $('#cards').innerHTML=r.map(h=>`<article class="ho"><a href="${url('hotel',{id:h.id})}"><div class="im"><img src="${foto(h.imgs[0])}" alt="" loading="lazy"></div><h3>${N(h)}</h3><div class="r"><p>${ar?h.aar:h.aen}</p><p><span aria-hidden="true">★</span> ${(h.score/2).toFixed(1)}</p></div><p class="pz" style="color:inherit">${price(h.was,'s')} ${price(h.base)} <small>${L('a night','لليلة')}</small></p></a>${heart(h)}</article>`).join('')};
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){city=b.dataset.c;chips();cards()}};
 
 /* destinations */

@@ -18,6 +18,7 @@ for k,t in PAGES.items():
 <footer></footer>
 <script src="assets/data.js"></script>
 <script src="assets/lenis.min.js"></script>
+<script src="hotels.js"></script>
 <script src="core.js"></script>
 <script src="pickers.js"></script>
 <script src="stays.js"></script>

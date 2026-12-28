@@ -46,11 +46,11 @@ h1{font-size:clamp(40px,5.2vw,68px);letter-spacing:-.035em;color:var(--deep);lin
 <style>
 .rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(20px,(100vw - 1240px)/2);scroll-padding-inline:max(20px,(100vw - 1240px)/2);padding-block:6px 10px}.rail>*{flex:none;scroll-snap-align:start}
 #deals{position:relative}#rail button{width:min(500px,82vw);border-radius:20px;overflow:hidden}#rail img{width:100%;aspect-ratio:994/456;object-fit:cover;transition:transform .7s var(--ez)}#rail button:hover img{transform:scale(1.03)}
-.pk{position:absolute;z-index:2;inset-inline-start:calc(max(20px,(100vw - 1240px)/2) + min(384px,54vw));margin-top:-93px}
+.pk{position:absolute;z-index:2;left:0;margin-top:-93px;pointer-events:none;visibility:hidden}.pk>*{transform:translateY(100%);clip-path:inset(-10px -10px 100% -10px);transition:transform .16s ease-in,clip-path .16s ease-in}.pk.on{visibility:visible}.pk.on>*{transform:none;clip-path:inset(-10px -10px -10px -10px);transition:transform .42s cubic-bezier(.2,1.25,.4,1),clip-path .42s cubic-bezier(.2,1.25,.4,1)}.pk{transition:visibility 0s .16s}.pk.on{transition:none}@media(prefers-reduced-motion:reduce){.pk>*,.pk.on>*{transition:none}}
 .ar{display:flex;gap:8px}.ar button{width:48px;height:48px;border-radius:50%;background:#f2f3f7;display:grid;place-items:center;transition:background-color .2s}.ar button:hover{background:var(--mint)}.ar svg,.dirx{width:20px;height:20px}[dir=rtl] :is(.ar svg,.dirx){transform:scaleX(-1)}
-@media(max-width:700px){#deals .ar{display:none}.pk{margin-top:-72px;inset-inline-start:auto;inset-inline-end:calc(18vw + 6px)}[dir=rtl] .pk{inset-inline-end:46px}}
+@media(max-width:700px){#deals .ar{display:none}.pk{margin-top:-72px}}
 </style>
-<section class="sec" id="deals"><div class="w hd" style="margin-bottom:34px"><h2 data-ar="أفضل عروض الفنادق">Best hotel deals</h2><div class="ar"><button data-d="-1" aria-label="Previous deals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button data-d="1" aria-label="More deals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div><div class="pk" data-tj="peek" data-h="112"></div><div class="rail" id="rail"></div></section>
+<section class="sec" id="deals"><div class="w hd" style="margin-bottom:34px"><h2 data-ar="أفضل عروض الفنادق">Best hotel deals</h2><div class="ar"><button data-d="-1" aria-label="Previous deals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button data-d="1" aria-label="More deals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div><div class="pk" data-tj="peek" data-h="112" aria-hidden="true"></div><div class="rail" id="rail"></div></section>
 
 <style>
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:24px;padding:3px;margin-inline:-3px}.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px #cfd3e0;font-weight:500;transition:background-color .2s,color .2s}.chips button:hover{background:var(--mint1)}.chips [aria-pressed=true]{background:var(--ind);color:#fff;box-shadow:none}
@@ -105,6 +105,7 @@ dl{margin:32px 0;display:grid;gap:20px}dt{font-weight:600;font-size:18px}dd{marg
 
 <script src="assets/data.js"></script>
 <script src="assets/lenis.min.js"></script>
+<script src="hotels.js"></script>
 <script src="core.js"></script>
 <script src="pickers.js"></script>
 <script src="home.js"></script>
