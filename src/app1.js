@@ -58,7 +58,7 @@ const ste=(t,s,v,a,min,max)=>`<div class="row" style="min-height:62px"><span cla
 const rad=(on,t,a,v,r='')=>`<button class="op ${on?'on':''}" data-a="${a}" data-v="${v}" role="radio" aria-checked="${on}"><span class="rad"></span><span class="g ${on?'b':''}">${t}</span><span class="m s">${r}</span></button>`,chk=(on,t,a,v,r='')=>`<button class="op ${on?'on':''}" data-a="${a}" data-v="${v}" role="checkbox" aria-checked="${on}"><span class="cb">${I('check','bold')}</span><span class="g">${t}</span><span class="m s">${r}</span></button>`;
 const ck=(ok,t)=>`<div class="ck">${ok?I('check-circle','fill','ok'):I('x-circle','regular','no')}<span class="g">${t}</span></div>`;
 const kv=(a,b)=>`<div class="row sp" style="padding:4px 0"><span class="m">${a}</span><b class="end">${b}</b></div>`;
-const emp=(ic,h,p,b='')=>`<div class="emp">${I(ic)}<h2>${h}</h2><p class="m">${p}</p>${b}</div>`;
+const emp=(ic,h,p,b='')=>`<div class="emp">${tj(ic==='heart'?'heart':ic==='suitcase-rolling'?'pack':'none',156,I(ic))}<h2>${h}</h2><p class="m">${p}</p>${b}</div>`;
 const offt=(o,big)=>`<span class="tag wh" style="position:absolute;top:12px;inset-inline-start:12px;${big?'font-size:14px;padding:6px 12px':''}">${o.pc}% ${L('off','خصم')}</span>`;
 
 /* map */

@@ -13,7 +13,7 @@ with sync_playwright() as p:
     st=lambda q,k:pg.evaluate("([q,k])=>getComputedStyle(document.querySelector(q))[k]",[V+q,k])
     pg.goto(U+'#nosplash');pg.evaluate("setInsets(34);A.guestIn()");W(900)
     ok('starts Coral with greeting',st('.cta','backgroundColor')=='rgb(224, 49, 79)' and pg.locator(V+'.gr9 p').is_visible() and pg.locator(V+'.lg9').is_hidden());ok('countdown strip gone',pg.locator(V+'.ntr').count()==0)
-    pg.evaluate("A.tab('account')");W(700);pg.locator('[data-a=theme][data-v=tjwaal]').tap();W(900);ok('picked',pg.locator('[data-v=tjwaal]').get_attribute('aria-checked')=='true');pg.screenshot(path=f'tests/shots/{l}-th-pick.png')
+    pg.evaluate("A.tab('account')");W(700);pg.locator('[data-a=theme][data-v=tjwaal]').tap();W(1900);pg.locator('.th9 .btn').tap();W(600);ok('picked',pg.locator('[data-v=tjwaal]').get_attribute('aria-checked')=='true');pg.screenshot(path=f'tests/shots/{l}-th-pick.png')
     pg.evaluate('goBack()');W(700);bg=st('.cta','backgroundColor');ok(f'teal button, contrast {con(bg,"255 255 255"):.1f}',bg=='rgb(0, 130, 126)' and con(bg,'255 255 255')>=4.5);ok('logo instead of greeting',pg.locator(V+'.lg9').is_visible() and pg.locator(V+'.gr9 p').is_hidden());ok('badge stays red',st('.bl9 i','backgroundColor')=='rgb(224, 49, 79)');pg.screenshot(path=f'tests/shots/{l}-th-home.png')
     pg.goto('about:blank');pg.goto(U);W(700);ok('remembered, indigo splash',pg.evaluate("getComputedStyle(document.querySelector('#s1')).backgroundColor")=='rgb(47, 61, 140)');W(4000)
     pg.evaluate("A.tab('account')");W(700);pg.locator('[data-a=theme][data-v=coral]').tap();W(900);pg.evaluate('goBack()');W(600);ok('back to Coral',st('.cta','backgroundColor')=='rgb(224, 49, 79)' and pg.locator(V+'.gr9 p').is_visible())

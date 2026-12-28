@@ -1,12 +1,12 @@
 {
-  "build": 120,
-  "version": "2.1",
+  "build": 122,
+  "version": "2.2",
   "app": 1,
-  "size": 5269174,
-  "sha256": "31ffe84e10ffc9082a45f52a63635eb2cf9e852d061902c3894a6c844b113933",
-  "source": "01454344dec12fd25d976f72f36362eac6ad6e8d12c13ecc51584074e86f4c72",
+  "size": 5708760,
+  "sha256": "f8dafa69ce2320d7664405576866cc89f56bc1fab3c17cccf69a68c14ad3856e",
+  "source": "857a251574e8d3d65f07cb885501daa50f63924dc34ae8e72a96265e710be2b8",
   "notes": {
-    "en": "Choose your theme in Profile: Coral, or Tjwaal in the original brand colours.",
-    "ar": "اختر المظهر من حسابي: مرجاني، أو تجوال بألوان العلامة الأصلية."
+    "en": "Meet Taji. In the Tjwaal theme he flies along while you search and celebrates when you book.",
+    "ar": "تعرّف على تاجي. في مظهر تجوال يطير معك أثناء البحث ويحتفل معك عند الحجز."
   }
 }
