@@ -54,3 +54,7 @@ The signing key is not in this repo. Android accepts a new APK over the installe
 ## Taji, the mascot
 
 Taji appears only in the Tjwaal theme. `mascot/cut.py` cuts the poses from `sheet.jpg`, `mascot/rig.py` splits the wings into layers and writes `taji.json`, and `src/taji.js` draws and places him. Movement is in `src/v4.css`.
+
+## Landing page
+
+`web/` holds the Tjwaal website: open `web/index.html`. `web/sync.py` copies the logo, fonts, photos, icons, sample hotels and Taji from the app, and `web/test.py` clicks through it in both languages.
