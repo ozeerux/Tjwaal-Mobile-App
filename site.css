@@ -188,3 +188,4 @@ details.itn.itn,main .rv details.itn{border-bottom:0;padding-bottom:0}.rvb .btn{
 /* on the home page the button is only his face until you scroll, so it stays off the search card */
 @media(min-width:701px){body[data-page=home]:not(:has(header.on)) #askb{padding:6px}body[data-page=home]:not(:has(header.on)) #askb>span:last-child{display:none}}
 #ask form#af>input,#ask form#af>button{grid-column:auto}
+#askb{outline:1.5px solid rgb(255 255 255/.55);outline-offset:-1.5px}#askb:focus-visible{outline:3px solid #fff;outline-offset:-5px}
