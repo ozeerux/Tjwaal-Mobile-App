@@ -13,6 +13,7 @@ const air=c=>`<span class="al" style="background:${CARR[c][2]}" aria-hidden="tru
 const FV={yes:['Yes','نعم'],no:['No','لا'],fee:['For a fee','برسوم'],'—':['Not included','غير مشمولة']},fv=v=>FV[v]?L(...FV[v]):ar?v.replace('kg','كجم'):v;
 const BK=()=>[[0,360,L('Before 06:00','قبل 06:00')],[360,720,L('06:00 to 12:00','06:00 إلى 12:00')],[720,1080,L('12:00 to 18:00','12:00 إلى 18:00')],[1080,1440,L('After 18:00','بعد 18:00')]];
 const FF0=()=>({stops:'any',al:[],t0:[],t1:[],lo:0,hi:0}),FF={...FF0(),sort:'low'};let fready=false,openF=null,more=0;
+if(PAGE==='flights')Object.assign(FF,{stops:Q.get('stops')==='0'?'0':'any',t0:/^[0-3]$/.test(Q.get('dep')||'')?[+Q.get('dep')]:[],al:Object.hasOwn(CARR,Q.get('al')||'')?[Q.get('al')]:[],sort:Q.get('sort')==='fast'?'fast':'low'});
 /* one result is a whole trip: every flight in it, one price */
 const DAY0=(d,b)=>diff(b,d)*1440;
 function trips(legs){const T=legs.map(l=>table(l.f,l.t,l.d)),base=legs[0].d,fits=t=>t.every((f,i)=>!i||DAY0(f.date,base)+f.dep>DAY0(t[i-1].date,base)+t[i-1].arr+75),same=t=>t.every(f=>f.c===t[0].c);

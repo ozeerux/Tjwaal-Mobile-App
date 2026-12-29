@@ -14,3 +14,5 @@ Landing page for Tjwaal, in English and Arabic. Design prototype: prices, rating
 `hotels.js` adds more hotels per city. Names, districts and photos follow Tjwaal's own city pages (photos load from irix.tjwaal.com, with a local backup photo); prices, ratings and facilities are sample data. The map uses OpenStreetMap tiles.
 
 Flight bookings go Choose, Review (`review.html`), Details and payment, Confirmed. The other bookings skip the review step.
+
+**Ask Taji** (`ask.js`, `askread.js`) is the assistant in the corner of every page. `askread.js` understands the message with rules (same code as the mobile app), `ask.js` answers with the site's own data. There is no AI service behind it yet. To connect one, call a language model from a server and return the same fields as `askRead()`; never put the key in this repo. It never books, pays or cancels.

@@ -25,6 +25,8 @@ for k,t in PAGES.items():
 <script src="flights.js"></script>
 <script src="book.js"></script>
 <script src="more.js"></script>
+<script src="askread.js"></script>
+<script src="ask.js"></script>
 <script src="start.js"></script>
 </body>
 </html>
