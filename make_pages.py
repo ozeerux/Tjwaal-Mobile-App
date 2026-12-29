@@ -1,5 +1,5 @@
 """Writes the inner page shells (same head, different name): python3 make_pages.py"""
-PAGES=dict(hotels='Hotels',hotel='Hotel',flights='Flights',packages='Packages',package='Package',cruises='Cruises',visa='Visas',offers='Offers',checkout='Checkout',confirmed='Booking confirmed',trips='My bookings',wishlist='Wishlist',signin='Sign in',account='Profile',help='Help')
+PAGES=dict(hotels='Hotels',hotel='Hotel',flights='Flights',packages='Packages',package='Package',cruises='Cruises',visa='Visas',offers='Offers',review='Review your flight',checkout='Checkout',confirmed='Booking confirmed',trips='My bookings',wishlist='Wishlist',signin='Sign in',account='Profile',help='Help')
 for k,t in PAGES.items():
     open(k+'.html','w').write(f'''<!DOCTYPE html>
 <html lang="en" dir="ltr">

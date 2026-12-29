@@ -12,3 +12,5 @@ Landing page for Tjwaal, in English and Arabic. Design prototype: prices, rating
 - `python3 test.py` books a hotel, a flight, a package, a cruise and a visa in both languages (needs Playwright and Chrome).
 
 `hotels.js` adds more hotels per city. Names, districts and photos follow Tjwaal's own city pages (photos load from irix.tjwaal.com, with a local backup photo); prices, ratings and facilities are sample data. The map uses OpenStreetMap tiles.
+
+Flight bookings go Choose, Review (`review.html`), Details and payment, Confirmed. The other bookings skip the review step.
